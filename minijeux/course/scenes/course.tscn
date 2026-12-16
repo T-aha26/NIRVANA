@@ -22,8 +22,8 @@ position = Vector2(337.5, 1746)
 taille = Vector2(675, 3492)
 
 [node name="Arrivee" parent="." unique_id=656834717 instance=ExtResource("arrivee")]
-position = Vector2(337.5, 34)
-taille = Vector2(135, 68)
+position = Vector2(337.5, 0)
+taille = Vector2(100, 10)
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1484352004]
 y_sort_enabled = true
