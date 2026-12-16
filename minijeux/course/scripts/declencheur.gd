@@ -23,8 +23,8 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
-func _on_body_entered(_corps: Node2D) -> void:
-	if _utilise:
+func _on_body_entered(corps: Node2D) -> void:
+	if _utilise or not corps.has_method("toucher"):
 		return
 	_utilise = true
 	if delai > 0.0:

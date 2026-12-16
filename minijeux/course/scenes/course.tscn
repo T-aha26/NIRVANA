@@ -173,14 +173,14 @@ position = Vector2(252.8, 361.9)
 taille = Vector2(100, 150)
 
 [node name="Fin" parent="Projectiles/P7a" index="1"]
-position = Vector2(0, 366.9)
+position = Vector2(0, 449.1)
 
 [node name="P7b" parent="Projectiles" unique_id=1004969136 instance=ExtResource("projectile")]
 position = Vector2(421.5, 361.9)
 taille = Vector2(100, 150)
 
 [node name="Fin" parent="Projectiles/P7b" index="1"]
-position = Vector2(0, 366.9)
+position = Vector2(0, 449.1)
 
 [node name="P8a" parent="Projectiles" unique_id=603647923 instance=ExtResource("projectile")]
 position = Vector2(84, 361.9)
@@ -200,7 +200,7 @@ position = Vector2(0, 366.9)
 y_sort_enabled = true
 
 [node name="Plaque1" parent="Declencheurs" unique_id=1843055968 instance=ExtResource("declencheur")]
-position = Vector2(335, 2868)
+position = Vector2(336, 2811)
 projectiles = Array[NodePath]([NodePath("../../Projectiles/P1a"), NodePath("../../Projectiles/P1b")])
 
 [node name="Plaque2" parent="Declencheurs" unique_id=629354148 instance=ExtResource("declencheur")]
@@ -216,11 +216,11 @@ position = Vector2(337, 1510)
 projectiles = Array[NodePath]([NodePath("../../Projectiles/P4")])
 
 [node name="Plaque5" parent="Declencheurs" unique_id=1958920447 instance=ExtResource("declencheur")]
-position = Vector2(339, 1394)
+position = Vector2(339, 1351)
 projectiles = Array[NodePath]([NodePath("../../Projectiles/P5")])
 
 [node name="Plaque6" parent="Declencheurs" unique_id=997084694 instance=ExtResource("declencheur")]
-position = Vector2(336, 1213)
+position = Vector2(339, 1183)
 projectiles = Array[NodePath]([NodePath("../../Projectiles/P6")])
 
 [node name="Plaque7" parent="Declencheurs" unique_id=999281717 instance=ExtResource("declencheur")]
@@ -228,7 +228,7 @@ position = Vector2(337, 864)
 projectiles = Array[NodePath]([NodePath("../../Projectiles/P7a"), NodePath("../../Projectiles/P7b")])
 
 [node name="Plaque8" parent="Declencheurs" unique_id=4342845 instance=ExtResource("declencheur")]
-position = Vector2(337.5, 813.3)
+position = Vector2(337, 746)
 projectiles = Array[NodePath]([NodePath("../../Projectiles/P8a"), NodePath("../../Projectiles/P8b")])
 
 [node name="Joueur" parent="." unique_id=38729262 instance=ExtResource("joueur_course")]
