@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dovlbx2h8sasa"]
+
+[ext_resource type="PackedScene" path="res://minijeux/course/scenes/arrivee.tscn" id="arrivee"]
+[ext_resource type="Script" uid="uid://holx6yqbhg1o" path="res://minijeux/course/scripts/course.gd" id="course"]
+[ext_resource type="PackedScene" path="res://minijeux/course/scenes/joueur_course.tscn" id="joueur_course"]
+[ext_resource type="PackedScene" path="res://minijeux/course/scenes/obstacle.tscn" id="obstacle"]
+[ext_resource type="PackedScene" path="res://minijeux/course/scenes/projectile.tscn" id="projectile"]
+[ext_resource type="PackedScene" path="res://minijeux/course/scenes/sol.tscn" id="sol"]
+
+[node name="Course" type="Node2D" unique_id=1254407264]
+y_sort_enabled = true
+script = ExtResource("course")
+nom_minijeu = "course"
+
+[node name="Sols" type="Node2D" parent="." unique_id=474665613]
+y_sort_enabled = true
+
+[node name="Sol1" parent="Sols" unique_id=152511485 instance=ExtResource("sol")]
+position = Vector2(120, 1600)
+taille = Vector2(240, 800)
+
+[node name="Sol2" parent="Sols" unique_id=1850825265 instance=ExtResource("sol")]
+position = Vector2(500, 1080)
+taille = Vector2(1000, 240)
+
+[node name="Sol3" parent="Sols" unique_id=510149141 instance=ExtResource("sol")]
+position = Vector2(880, 480)
+taille = Vector2(240, 960)
+
+[node name="Sol4" parent="Sols" unique_id=1481653524 instance=ExtResource("sol")]
+position = Vector2(880, -160)
+taille = Vector2(480, 320)
+
+[node name="Arrivee" parent="." unique_id=326850971 instance=ExtResource("arrivee")]
+position = Vector2(880, -200)
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=536964783]
+y_sort_enabled = true
+
+[node name="Obstacle1" parent="Obstacles" unique_id=1306975783 instance=ExtResource("obstacle")]
+position = Vector2(45, 1630)
+
+[node name="Obstacle2" parent="Obstacles" unique_id=551243947 instance=ExtResource("obstacle")]
+position = Vector2(195, 1410)
+
+[node name="Obstacle3" parent="Obstacles" unique_id=1888358780 instance=ExtResource("obstacle")]
+position = Vector2(370, 1005)
+taille = Vector2(60, 90)
+
+[node name="Obstacle4" parent="Obstacles" unique_id=1173384129 instance=ExtResource("obstacle")]
+position = Vector2(610, 1155)
+taille = Vector2(60, 90)
+
+[node name="Obstacle5" parent="Obstacles" unique_id=1075514345 instance=ExtResource("obstacle")]
+position = Vector2(805, 710)
+
+[node name="Obstacle6" parent="Obstacles" unique_id=1106205989 instance=ExtResource("obstacle")]
+position = Vector2(955, 490)
+
+[node name="Obstacle7" parent="Obstacles" unique_id=1740201114 instance=ExtResource("obstacle")]
+position = Vector2(805, 270)
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=2047914399]
+y_sort_enabled = true
+
+[node name="Projectile1" parent="Projectiles" unique_id=1920026354 instance=ExtResource("projectile")]
+position = Vector2(120, 1200)
+duree = 2.4
+
+[node name="Fin" parent="Projectiles/Projectile1" index="1"]
+position = Vector2(0, 580)
+
+[node name="Projectile2" parent="Projectiles" unique_id=991314927 instance=ExtResource("projectile")]
+position = Vector2(120, 1200)
+duree = 2.4
+phase = 0.5
+
+[node name="Fin" parent="Projectiles/Projectile2" index="1"]
+position = Vector2(0, 580)
+
+[node name="Projectile3" parent="Projectiles" unique_id=779698550 instance=ExtResource("projectile")]
+position = Vector2(990, 1080)
+duree = 3.2
+phase = 0.2
+
+[node name="Fin" parent="Projectiles/Projectile3" index="1"]
+position = Vector2(-860, 0)
+
+[node name="Projectile4" parent="Projectiles" unique_id=1176278547 instance=ExtResource("projectile")]
+position = Vector2(990, 1080)
+duree = 3.2
+phase = 0.7
+
+[node name="Fin" parent="Projectiles/Projectile4" index="1"]
+position = Vector2(-860, 0)
+
+[node name="Projectile5" parent="Projectiles" unique_id=1045024502 instance=ExtResource("projectile")]
+position = Vector2(880, 0)
+
+[node name="Fin" parent="Projectiles/Projectile5" index="1"]
+position = Vector2(0, 940)
+
+[node name="Projectile6" parent="Projectiles" unique_id=1905605614 instance=ExtResource("projectile")]
+position = Vector2(880, 0)
+phase = 0.33
+
+[node name="Fin" parent="Projectiles/Projectile6" index="1"]
+position = Vector2(0, 940)
+
+[node name="Projectile7" parent="Projectiles" unique_id=1099353375 instance=ExtResource("projectile")]
+position = Vector2(880, 0)
+phase = 0.66
+
+[node name="Fin" parent="Projectiles/Projectile7" index="1"]
+position = Vector2(0, 940)
+
+[node name="Joueur" parent="." unique_id=1536256752 instance=ExtResource("joueur_course")]
+position = Vector2(120, 1900)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1656490729]
+
+[node name="Vies" type="Label" parent="HUD" unique_id=384730611]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 224.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 28
+text = "Vies : 3"
+
+[editable path="Projectiles/Projectile1"]
+[editable path="Projectiles/Projectile2"]
+[editable path="Projectiles/Projectile3"]
+[editable path="Projectiles/Projectile4"]
+[editable path="Projectiles/Projectile5"]
+[editable path="Projectiles/Projectile6"]
+[editable path="Projectiles/Projectile7"]

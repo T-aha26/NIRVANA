@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bs4v7lq6y1gvv"]
+
+[ext_resource type="Script" uid="uid://d15vqixqkhhjd" path="res://scripts/cible.gd" id="1_vltkr"]
+[ext_resource type="Texture2D" uid="uid://crfhq2t8hdfsu" path="res://images/main.png" id="2_2cxtx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cxtx"]
+size = Vector2(19.680447, 80.791534)
+
+[node name="Cible" type="Area2D" unique_id=115983803]
+position = Vector2(-2, 1)
+script = ExtResource("1_vltkr")
+
+[node name="Visuel" type="ColorRect" parent="." unique_id=1843188971]
+visible = false
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.98039216, 0.98039216, 0.98039216, 1)
+
+[node name="Lettre" type="Label" parent="Visuel" unique_id=1961349669]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.23529412, 0.23529412, 0.23529412, 1)
+theme_override_font_sizes/font_size = 40
+text = "M"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=811449863]
+position = Vector2(5.999998, 14)
+rotation = -2.0490668
+scale = Vector2(3.5198905, 1.2840568)
+shape = SubResource("RectangleShape2D_2cxtx")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1979998175]
+position = Vector2(3, -1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2cxtx")

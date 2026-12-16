@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ctwhtw3hj718e"]
+
+[ext_resource type="Script" uid="uid://u6ln10176iei" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+
+[node name="Carte" type="Node2D" unique_id=1586192316]
+script = ExtResource("1")
+nom_lieu = "carte"
+titre = "La carte"
+dialogue_arrivee = "carte_intro"
+taille_ecran = Vector2(960, 1280)
+
+[node name="Depart" type="Marker2D" parent="." unique_id=328811160]
+position = Vector2(480, 1200)
+
+[node name="DepuisMarche" type="Marker2D" parent="." unique_id=496499197]
+position = Vector2(260, 400)
+
+[node name="DepuisRiviere" type="Marker2D" parent="." unique_id=423250668]
+position = Vector2(640, 400)
+
+[node name="DepuisColline" type="Marker2D" parent="." unique_id=2133902062]
+position = Vector2(1020, 400)
+
+[node name="retour" parent="." unique_id=15784658 instance=ExtResource("3")]
+position = Vector2(480, 1280)
+destination = "uid://xk66j63t0haw"
+point_arrivee = "Return"
+libelle = "Retour"
+message_bloque = "Le marche t'attend."
+taille = Vector2(100, 10)
+
+[node name="boss" parent="." unique_id=1448576191 instance=ExtResource("3")]
+position = Vector2(480, 0)
+destination = "res://scenes/lieu_2_riviere.tscn"
+libelle = "Boss"
+message_bloque = "Il faut d'abord aider Rado au marche."
+taille = Vector2(250, 10)
+
+[node name="course" parent="." unique_id=369120417 instance=ExtResource("3")]
+position = Vector2(0, 850)
+destination = "res://minijeux/course/scenes/course.tscn"
+libelle = "Course"
+message_bloque = "Il faut d'abord aider Soa a la riviere."
+taille = Vector2(10, 150)
+
+[node name="Joueur" parent="." unique_id=1865537214 instance=ExtResource("2")]
+position = Vector2(480, 1200)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=587569822]
+position = Vector2(376, 416)
+zoom = Vector2(0.9, 0.9)

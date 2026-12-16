@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dd62atx2b1jd7"]
+
+[ext_resource type="Script" uid="uid://bqq1iq1e07a20" path="res://minijeux/tanana/scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://rtxdssuoh16f" path="res://minijeux/tanana/images/fond.png" id="2_o6xl0"]
+[ext_resource type="Script" uid="uid://dn63mwjjtw3cl" path="res://minijeux/tanana/scripts/regles.gd" id="2_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://ccoumabc85f3r" path="res://minijeux/tanana/images/Bougie.png" id="2_tefeu"]
+[ext_resource type="PackedScene" uid="uid://bs4v7lq6y1gvv" path="res://minijeux/tanana/scenes/cible.tscn" id="3_tefeu"]
+[ext_resource type="PackedScene" uid="uid://dej0l8fctkflx" path="res://minijeux/tanana/scenes/piege.tscn" id="4_o6xl0"]
+[ext_resource type="FontFile" uid="uid://bo58b75k4unvq" path="res://minijeux/tanana/polices/alagard.ttf" id="7_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://chhrkk8daf7sw" path="res://minijeux/tanana/sons/succes.wav" id="8_choun"]
+[ext_resource type="AudioStream" uid="uid://c48cr1ejihrit" path="res://minijeux/tanana/sons/echec.wav" id="9_ya4ey"]
+[ext_resource type="AudioStream" uid="uid://6htlndujgwmu" path="res://minijeux/tanana/sons/fin.wav" id="10_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://bg6nbdqfx2td0" path="res://minijeux/tanana/sons/ambiance.ogg" id="11_ya4ey"]
+
+[node name="Main" type="Node2D" unique_id=961270728]
+process_mode = 3
+script = ExtResource("1_jyhfs")
+duree_partie = 5.0
+
+[node name="Fond" type="ColorRect" parent="." unique_id=487751511]
+visible = false
+offset_right = 960.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[node name="FondImage" type="Sprite2D" parent="." unique_id=1301851669]
+position = Vector2(463, -95)
+scale = Vector2(4.5113106, 4.509809)
+texture = ExtResource("2_o6xl0")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1569395010]
+position = Vector2(480, 360)
+
+[node name="Bougie" type="ColorRect" parent="." unique_id=1046876384]
+visible = false
+offset_left = 460.0
+offset_top = 320.0
+offset_right = 500.0
+offset_bottom = 400.0
+color = Color(0.25565878, 0.25565878, 0.25565878, 1)
+
+[node name="Bougie Image" type="Sprite2D" parent="." unique_id=1909124542]
+position = Vector2(480, 360)
+scale = Vector2(3, 3)
+texture = ExtResource("2_tefeu")
+
+[node name="Elements" type="Node2D" parent="." unique_id=40405286]
+process_mode = 1
+
+[node name="Regles" type="Node" parent="." unique_id=825779825]
+process_mode = 1
+script = ExtResource("2_tbgi4")
+cible = ExtResource("3_tefeu")
+piege = ExtResource("4_o6xl0")
+delai_depart = 1.6
+delai_min = 0.9
+vie_min = 1.5
+
+[node name="Apparition" type="Timer" parent="Regles" unique_id=1178863313]
+
+[node name="Chrono" type="Timer" parent="." unique_id=125703659]
+process_mode = 1
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1817497988]
+
+[node name="Score" type="Label" parent="HUD" unique_id=430344546]
+offset_left = 809.0
+offset_top = 670.0
+offset_right = 1109.0
+offset_bottom = 720.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_o6xl0")
+theme_override_font_sizes/font_size = 32
+text = "Score : 0"
+
+[node name="Vies" type="Label" parent="HUD" unique_id=530781663]
+offset_left = -56.0
+offset_top = 659.0
+offset_right = 244.0
+offset_bottom = 709.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_o6xl0")
+theme_override_font_sizes/font_size = 32
+text = "3 Vies"
+horizontal_alignment = 1
+
+[node name="Temps" type="Label" parent="HUD" unique_id=1804497907]
+offset_left = 449.0
+offset_top = 51.0
+offset_right = 499.0
+offset_bottom = 137.0
+scale = Vector2(1.5, 1.5)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_o6xl0")
+theme_override_font_sizes/font_size = 32
+text = "60"
+horizontal_alignment = 2
+
+[node name="Fin" type="Label" parent="HUD" unique_id=1918494425]
+visible = false
+offset_right = 960.0
+offset_bottom = 720.0
+theme_override_colors/font_color = Color(0.5100735, 0.11461794, 0.06608314, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("7_o6xl0")
+theme_override_font_sizes/font_size = 52
+text = "They won"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FondPV" type="ColorRect" parent="HUD" unique_id=1295782659]
+offset_left = 285.0
+offset_top = 625.0
+offset_right = 685.0
+offset_bottom = 645.0
+color = Color(0, 0, 0, 1)
+
+[node name="BarrePV" type="ColorRect" parent="HUD" unique_id=903990886]
+offset_left = 285.0
+offset_top = 625.0
+offset_right = 685.0
+offset_bottom = 645.0
+color = Color(0.3945228, 0.25228712, 0.39435372, 1)
+
+[node name="SonSucces" type="AudioStreamPlayer2D" parent="." unique_id=624374894]
+stream = ExtResource("8_choun")
+volume_db = -5.0
+
+[node name="SonEchec" type="AudioStreamPlayer2D" parent="." unique_id=506454665]
+stream = ExtResource("9_ya4ey")
+volume_db = -5.0
+
+[node name="SonFin" type="AudioStreamPlayer2D" parent="." unique_id=1993909683]
+stream = ExtResource("10_eb6dy")
+volume_db = -10.0
+
+[node name="Musique" type="AudioStreamPlayer" parent="." unique_id=1080813741]
+stream = ExtResource("11_ya4ey")
+volume_db = -12.0
+autoplay = true

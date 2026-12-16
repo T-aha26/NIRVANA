@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cmp1hpndcbcsq"]
+
+[ext_resource type="Script" uid="uid://u6ln10176iei" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+
+[node name="Couloir" type="Node2D" unique_id=545996907]
+script = ExtResource("1")
+nom_lieu = "couloir"
+titre = "Le couloir"
+taille_ecran = Vector2(320, 960)
+
+[node name="Depart" type="Marker2D" parent="." unique_id=1116549189]
+position = Vector2(160, 860)
+
+[node name="Return" type="Marker2D" parent="." unique_id=912754358]
+position = Vector2(160, 40)
+
+[node name="Porte" parent="." unique_id=165501958 instance=ExtResource("4")]
+position = Vector2(160, 0)
+destination = "uid://xk66j63t0haw"
+libelle = "Porte"
+taille = Vector2(100, 10)
+
+[node name="Joueur" parent="." unique_id=871344999 instance=ExtResource("2")]
+position = Vector2(160, 860)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1484862892]
+position = Vector2(280, 272)
