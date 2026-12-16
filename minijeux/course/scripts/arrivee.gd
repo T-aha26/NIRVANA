@@ -19,10 +19,12 @@ func _ready() -> void:
 	var forme := ConvexPolygonShape2D.new()
 	forme.points = Iso.diamond(Rect2(-taille / 2.0, taille))
 	$Forme.shape = forme
-	body_entered.connect(func(_corps: Node2D) -> void: atteinte.emit())
+	#body_entered.connect(func(_corps: Node2D) -> void: atteinte.emit())
+	#queue_redraw()
+	body_entered.connect(func(corps: Node2D) -> void:
+		if corps.has_method("toucher"):
+			atteinte.emit())
 	queue_redraw()
-
-
 func _draw() -> void:
 	if $Sprite.texture != null:
 		return
