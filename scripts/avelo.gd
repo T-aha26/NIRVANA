@@ -21,6 +21,11 @@ var total := 1
 @export var opacite_coeur := 1.0
 @export var opacite_milieu := 0.65
 @export var opacite_bord := 0.35
+@export var distance := 15.0            # espace entre deux Avelo dans la file
+@export var vitesse_transition := 1.85   # rapidité du passage groupe <-> file
+var precedent: Node2D
+var premier := true
+var _melange := 0.0   # 0 = groupe (arrêt), 1 = file (marche)
 
 var _pos := Vector2.ZERO
 var _t := 0.0
@@ -56,11 +61,22 @@ func _creer_lumiere() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	if is_instance_valid(joueur):
+		var marche := joueur.velocity.length() > 10.0
+		_melange = move_toward(_melange, 1.0 if marche else 0.0, vitesse_transition * delta)
+
+		# A l'arret : petit groupe qui tourne derriere Zana
 		var derriere := -joueur.direction_regard() * ecart_arriere
 		var angle := _t * vitesse_rotation + TAU * indice / float(total)
 		var orbite := Vector2(cos(angle), sin(angle) * 0.5) * rayon_groupe
-		var objectif := joueur.global_position + Vector2(0, -hauteur) + derriere + orbite
-		# Chaque Avelo a une reactivite un peu differente : ils se repartissent en marche
+		var obj_groupe := joueur.global_position + Vector2(0, -hauteur) + derriere + orbite
+
+		# En marche : file, chacun suit celui qui le precede
+		var cible := joueur.global_position + Vector2(0, -hauteur)
+		if not premier and is_instance_valid(precedent):
+			cible = precedent.global_position
+		var obj_file := cible + (_pos - cible).normalized() * distance
+
+		var objectif := obj_groupe.lerp(obj_file, _melange)
 		var vitesse_suivi := reactivite * (1.0 - 0.12 * indice)
 		_pos = _pos.lerp(objectif, 1.0 - exp(-vitesse_suivi * delta))
 	global_position = _pos.round()

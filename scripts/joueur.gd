@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 @export var vitesse := 240.0
 @export var couleur := Color("76B729") # plus utilise, garde pour les scenes existantes
-@export var nb_avelo := 3
+@export var nb_avelo := 5
 @export var ambiance_sombre := true
 @export var couleur_ambiance := Color(0.58, 0.58, 0.58, 1.0)
 @export var halo_zana := 0.6
@@ -41,13 +41,17 @@ func _creer_ambiance() -> void:
 
 
 func _creer_avelo() -> void:
+	var precedent: Node2D = self
 	for i in nb_avelo:
 		var avelo := Avelo.new()
 		avelo.joueur = self
 		avelo.indice = i
 		avelo.total = nb_avelo
+		avelo.premier = (i == 0)
+		avelo.precedent = precedent
 		avelo.position = global_position + Vector2(0, -70)
 		get_parent().add_child(avelo)
+		precedent = avelo
 
 func _ready() -> void:
 	add_to_group("joueur")
