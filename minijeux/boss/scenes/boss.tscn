@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bmr2271vcivj4"]
+
+[ext_resource type="PackedScene" path="res://minijeux/boss/scenes/arene.tscn" id="arene"]
+[ext_resource type="Script" uid="uid://drvnf6yn1aksv" path="res://minijeux/boss/scripts/boss.gd" id="boss"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="joueur"]
+[ext_resource type="Script" uid="uid://cupdmsla08hv1" path="res://minijeux/boss/scripts/lanceur.gd" id="lanceur"]
+[ext_resource type="PackedScene" path="res://minijeux/boss/scenes/poing.tscn" id="poing"]
+
+[node name="Boss" type="Node2D" unique_id=218200414]
+y_sort_enabled = true
+script = ExtResource("boss")
+nom_minijeu = "boss"
+
+[node name="Arene" parent="." unique_id=376506412 instance=ExtResource("arene")]
+
+[node name="Poing" parent="." unique_id=396412768 instance=ExtResource("poing")]
+scale = Vector2(2, 2)
+
+[node name="Lanceur" type="Node2D" parent="." unique_id=1560413985]
+y_sort_enabled = true
+script = ExtResource("lanceur")
+vitesse = 375.0
+avertissement = 0.8
+
+[node name="Joueur" parent="." unique_id=967198183 instance=ExtResource("joueur")]
+position = Vector2(328, 368)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=832425237]
+position = Vector2(472, 296)
+zoom = Vector2(1.3, 1.3)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=133392316]
+
+[node name="Infos" type="Label" parent="HUD" unique_id=1184702942]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 824.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 28

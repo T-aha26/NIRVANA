@@ -1,11 +1,16 @@
 class_name Joueur
 extends CharacterBody2D
-## Personnage controle par le joueur (vue de dessus).
+## Personnage controle par le joueur (vue isometrique).
 ## Deplacement : fleches ou ZQSD. Interaction : E, Espace ou Entree.
-## Remplacez le dessin (_draw) par un AnimatedSprite2D pour habiller le personnage.
 
 @export var vitesse := 240.0
-@export var couleur := Color("76B729")
+@export var couleur := Color("76B729") # plus utilise, garde pour les scenes existantes
+
+# Direction du regard : "front"/"back" et "left"/"right"
+var _sens := "front"
+var _cote := "right"
+
+@onready var sprite: AnimatedSprite2D = $Sprite
 
 
 func _ready() -> void:
@@ -17,14 +22,36 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if Dialogue.actif or Transition.occupe:
-		velocity = Vector2.ZERO
-	else:
-		var saisie := Input.get_vector("gauche", "droite", "haut", "bas")
+	var saisie := Vector2.ZERO
+	if not (Dialogue.actif or Transition.occupe):
+		saisie = Input.get_vector("gauche", "droite", "haut", "bas")
+
+	var bouge := saisie.length() > 0.1
+	if bouge:
+		_mettre_a_jour_direction(saisie)
 		# Halve the vertical axis to match the 2:1 isometric ratio
 		var direction := Vector2(saisie.x, saisie.y * 0.5).normalized()
 		velocity = direction * vitesse * 0.75 * saisie.length()
+	else:
+		velocity = Vector2.ZERO
+
 	move_and_slide()
+	_mettre_a_jour_animation(bouge)
+
+
+func _mettre_a_jour_direction(saisie: Vector2) -> void:
+	# Si l'axe est a 0, on garde l'ancienne valeur
+	if absf(saisie.x) > 0.1:
+		_cote = "right" if saisie.x > 0.0 else "left"
+	if absf(saisie.y) > 0.1:
+		_sens = "back" if saisie.y < 0.0 else "front"
+
+
+func _mettre_a_jour_animation(bouge: bool) -> void:
+	var nom := ("walk_" if bouge else "idle_") + _sens + "_" + _cote
+	# On ne relance pas l'animation si elle joue deja
+	if sprite.animation != nom:
+		sprite.play(nom)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -47,14 +74,3 @@ func _on_zone_area_entered(cible: Area2D) -> void:
 func _on_zone_area_exited(cible: Area2D) -> void:
 	if cible.has_method("set_proche"):
 		cible.set_proche(false)
-
-
-func _draw() -> void:
-	# The node origin is at the feet; the body is drawn above it.
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-	draw_circle(Vector2.ZERO, 18, Color(0, 0, 0, 0.25))
-	draw_set_transform(Vector2.ZERO)
-	draw_rect(Rect2(-11, -30, 22, 30), couleur.darkened(0.2))
-	draw_circle(Vector2(0, -36), 16, couleur)
-	draw_circle(Vector2(-5, -39), 3, Color("222E76"))
-	draw_circle(Vector2(5, -39), 3, Color("222E76"))

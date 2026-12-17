@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://bfk713xfwi5qy"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_8u7uy"]
+
 [node name="Zana" type="CharacterBody2D" unique_id=1214184869]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=552503164]
+sprite_frames = SubResource("SpriteFrames_8u7uy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=785507879]
