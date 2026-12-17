@@ -20,10 +20,11 @@ scale = Vector2(2, 2)
 y_sort_enabled = true
 script = ExtResource("lanceur")
 vitesse = 375.0
-avertissement = 0.8
+avertissement = 0.65
 
 [node name="Joueur" parent="." unique_id=967198183 instance=ExtResource("joueur")]
 position = Vector2(328, 368)
+vitesse = 250.0
 
 [node name="Camera" type="Camera2D" parent="." unique_id=832425237]
 position = Vector2(472, 296)
