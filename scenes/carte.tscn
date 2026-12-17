@@ -14,8 +14,8 @@ taille_ecran = Vector2(960, 1280)
 [node name="Depart" type="Marker2D" parent="." unique_id=328811160]
 position = Vector2(480, 1200)
 
-[node name="DepuisMarche" type="Marker2D" parent="." unique_id=496499197]
-position = Vector2(260, 400)
+[node name="retourcourse" type="Marker2D" parent="." unique_id=496499197]
+position = Vector2(57, 243)
 
 [node name="DepuisRiviere" type="Marker2D" parent="." unique_id=423250668]
 position = Vector2(640, 400)
@@ -40,8 +40,17 @@ taille = Vector2(250, 10)
 
 [node name="course" parent="." unique_id=369120417 instance=ExtResource("3")]
 position = Vector2(0, 850)
-destination = "res://minijeux/course/scenes/course.tscn"
+destination = "uid://dvcvdy5l33i2u"
 libelle = "Course"
+message_bloque = "Il faut d'abord aider Soa a la riviere."
+taille = Vector2(10, 150)
+
+[node name="course2" parent="." unique_id=40316427 instance=ExtResource("3")]
+position = Vector2(0, 243)
+destination = "uid://dvcvdy5l33i2u"
+point_arrivee = "Return"
+libelle = "Course"
+drapeau_requis = "minijeu_course_reussi"
 message_bloque = "Il faut d'abord aider Soa a la riviere."
 taille = Vector2(10, 150)
 
