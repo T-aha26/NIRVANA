@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://cmp1hpndcbcsq"]
 
 [ext_resource type="Script" uid="uid://u6ln10176iei" path="res://scripts/lieu.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://bokkq5p1q80eh" path="res://assets/Couloir/sol_dalles.png" id="4_4ijn8"]
+[ext_resource type="Texture2D" uid="uid://emfqrj5pb6qm" path="res://assets/Couloir/mur_complet.png" id="5_162bq"]
+[ext_resource type="Texture2D" uid="uid://c0lp3wmv3o4px" path="res://assets/Couloir/porte_avec_cadre.png" id="6_oa6fm"]
 
 [node name="Couloir" type="Node2D" unique_id=545996907]
 script = ExtResource("1")
 nom_lieu = "couloir"
 titre = "Le couloir"
-taille_ecran = Vector2(320, 960)
+taille_ecran = Vector2(320, 1190)
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1116549189]
-position = Vector2(160, 860)
+position = Vector2(160, 1090)
 
 [node name="Return" type="Marker2D" parent="." unique_id=912754358]
 position = Vector2(160, 40)
@@ -26,4 +29,16 @@ taille = Vector2(100, 10)
 position = Vector2(160, 860)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1484862892]
-position = Vector2(280, 272)
+position = Vector2(280, 252)
+
+[node name="SolArt" type="Sprite2D" parent="." unique_id=1649232763]
+position = Vector2(158, 387.5)
+texture = ExtResource("4_4ijn8")
+
+[node name="MurArt" type="Sprite2D" parent="." unique_id=99223222]
+position = Vector2(58, 166)
+texture = ExtResource("5_162bq")
+
+[node name="PorteArt" type="Sprite2D" parent="." unique_id=482077802]
+position = Vector2(541, 69)
+texture = ExtResource("6_oa6fm")
