@@ -148,3 +148,4 @@ sprite_frames = SubResource("SpriteFrames_dojab")
 animation = &"walk_back_left"
 frame = 1
 frame_progress = 0.17839503
+offset = Vector2(0, -93)
