@@ -18,6 +18,7 @@ extends Node2D
 @export var nom_lieu := "lieu"
 @export var titre := "Lieu"
 @export var couleur_fond := Color("F3EFE6")
+@export var couleur_hud := Color("222E76")
 @export var dialogue_arrivee := ""
 @export_file("*.tscn") var minijeu_scene := ""
 @export var minijeu_nom := ""
@@ -109,7 +110,7 @@ func _creer_hud() -> void:
 	_label_hud = Label.new()
 	_label_hud.position = Vector2(24, 16)
 	_label_hud.add_theme_font_size_override("font_size", 22)
-	_label_hud.add_theme_color_override("font_color", Color("222E76"))
+	_label_hud.add_theme_color_override("font_color", couleur_hud)
 	couche.add_child(_label_hud)
 	_maj_hud()
 
