@@ -1,4 +1,3 @@
-
 {
   "zana_rencontre": {
 	"nom": "Mr. Nary",
@@ -42,7 +41,7 @@
 	  ]
 	]
   },
-	"salle_fuite": {
+  "salle_fuite": {
 	"nom": "Mr. Nary",
 	"lignes": [
       "La silhouette disparaît dans l'obscurité."
@@ -58,6 +57,26 @@
 	"nom": "Mr. Nary",
 	"lignes": [
       "Deux chemins s'offrent à lui : poursuivre sans attendre ou chercher une force supplémentaire."
+	]
+  },
+  "toaka_reussi": {
+	"nom": "ZANA",
+	"lignes": [
+	  "Avec cette force supplémentaire, je pourrai peut-être enfin mettre un terme à tout cela.",
+	  [
+		"Mr. Nary",
+        "Zana récupère le toaka gasy et poursuit sa route vers le portail."
+	  ]
+	]
+  },
+  "toaka_echec": {
+	"nom": "ZANA",
+	"lignes": [
+	  "Je n'ai pas réussi à le récupérer... Peu importe, les Avelo passent avant tout.",
+	  [
+		"Mr. Nary",
+        "Zana poursuit sa route vers le portail."
+	  ]
 	]
   }
 }
