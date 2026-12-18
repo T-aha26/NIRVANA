@@ -130,6 +130,9 @@ animations = [{
 
 [node name="Joueur" type="CharacterBody2D" unique_id=489676434]
 script = ExtResource("1")
+couleur_ambiance = Color(0.50980395, 0.50980395, 0.50980395, 1)
+halo_zana = 1.0
+taille_halo = 3.2
 
 [node name="Forme" type="CollisionShape2D" parent="." unique_id=1521379192]
 shape = SubResource("c")

@@ -18,6 +18,12 @@ var offset_camera: Vector2
 var _sens := "back"
 var _cote := "right"
 
+@export var nb_avelo := 5
+@export var ambiance_sombre := true
+@export var couleur_ambiance := Color(0.42, 0.42, 0.42, 1.0)  # plus bas = plus sombre
+@export var halo_zana := 0.8
+@export var taille_halo := 2.5
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
@@ -29,6 +35,14 @@ func _ready() -> void:
 	# Fluidite de la camera
 	$Camera.position_smoothing_enabled = true
 	$Camera.position_smoothing_speed = 6.0
+
+	# Halo, ambiance sombre et Avelo
+	add_to_group("joueur")
+	_creer_halo()
+	_creer_ambiance.call_deferred()
+	_creer_avelo.call_deferred()
+	if $Sprite is AnimatedSprite2D:
+		$Sprite.light_mask = 2   # Zana ne recoit pas la lumiere de son propre halo
 
 
 func _physics_process(delta: float) -> void:
@@ -107,7 +121,8 @@ func effet_secousse() -> void:
 	tween_secousse.tween_property($Camera, "offset", offset_camera + Vector2(-5, 3), 0.04)
 	tween_secousse.tween_property($Camera, "offset", offset_camera + Vector2(3, -2), 0.04)
 	tween_secousse.tween_property($Camera, "offset", offset_camera, 0.08)
-	
+
+
 func _animer(saisie: Vector2) -> void:
 	var sprite := $Sprite as AnimatedSprite2D
 	if sprite == null:
@@ -119,3 +134,44 @@ func _animer(saisie: Vector2) -> void:
 	var nom := ("walk_" if velocity.length() > 10.0 else "idle_") + _sens + "_" + _cote
 	if sprite.animation != nom:
 		sprite.play(nom)
+
+
+func _creer_halo() -> void:
+	if halo_zana <= 0.0 or not ambiance_sombre:
+		return
+	var halo := PointLight2D.new()
+	halo.name = "Halo"
+	halo.texture = LumierePixel.creer(64, 4)
+	halo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	halo.color = Color.WHITE
+	halo.energy = halo_zana
+	halo.texture_scale = taille_halo
+	halo.scale = Vector2(1.0, 0.5)
+	halo.range_item_cull_mask = 1
+	add_child(halo)
+
+
+func _creer_ambiance() -> void:
+	if ambiance_sombre and not get_parent().has_node("Ambiance"):
+		var modulation := CanvasModulate.new()
+		modulation.name = "Ambiance"
+		modulation.color = couleur_ambiance
+		get_parent().add_child(modulation)
+
+
+func _creer_avelo() -> void:
+	var precedent: Node2D = self
+	for i in nb_avelo:
+		var avelo := Avelo.new()
+		avelo.joueur = self
+		avelo.indice = i
+		avelo.total = nb_avelo
+		avelo.premier = (i == 0)
+		avelo.precedent = precedent
+		avelo.position = global_position + Vector2(0, -70)
+		get_parent().add_child(avelo)
+		precedent = avelo
+
+
+func direction_regard() -> Vector2:
+	return Vector2(1.0 if _cote == "right" else -1.0, 0.5 if _sens == "front" else -0.5).normalized()

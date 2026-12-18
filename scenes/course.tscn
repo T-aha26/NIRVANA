@@ -14,8 +14,13 @@
 [ext_resource type="Texture2D" uid="uid://dtuqajuhh55xv" path="res://assets/kinaoly/kinaoly_walk_front_left_1.png" id="11_7qw6q"]
 [ext_resource type="Texture2D" uid="uid://cot654pmwjnxf" path="res://assets/kinaoly/kinaoly_walk_front_left_2.png" id="12_11xwf"]
 [ext_resource type="Texture2D" uid="uid://bwhjeqe5j1gtn" path="res://assets/kinaoly/kinaoly_walk_front_left_3.png" id="13_1hipv"]
+<<<<<<< HEAD
 [ext_resource type="PackedScene" uid="uid://brlpopbiuyw53" path="res://scenes/son_fond.tscn" id="15_aydf4"]
 [ext_resource type="Shader" uid="uid://cmtniqh4hsuga" path="res://scenes/fond_brume.gdshader" id="16_11x27"]
+=======
+[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="15_aydf4"]
+[ext_resource type="Shader" uid="uid://cmtniqh4hsuga" path="res://scenes/fond_brume.gdshader" id="16_pnj8l"]
+>>>>>>> ae4403c22d920cd791c7656657a5d50178d178a6
 [ext_resource type="Texture2D" uid="uid://c4xareyg2kme5" path="res://assets/Couloir/porte.png" id="17_pnj8l"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8u7uy"]
@@ -127,7 +132,7 @@ position = Vector2(480, 40)
 
 [node name="Retour" parent="." unique_id=461536558 instance=ExtResource("4")]
 position = Vector2(480, 960)
-destination = "uid://cmp1hpndcbcsq"
+destination = "uid://ctwhtw3hj718e"
 point_arrivee = "Return"
 libelle = "Vers le couloir"
 taille = Vector2(100, 10)

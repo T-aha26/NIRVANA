@@ -44,9 +44,9 @@ func _afficher_resultat(reussi: bool, score: int) -> void:
 	add_child(couche)
 	var fond := ColorRect.new()
 	if reussi:
-		fond.color = Color(0.13, 0.18, 0.46, 0.88)
+		fond.color = Color(0.0, 0.004, 0.043, 0.878)
 	else:
-		fond.color = Color(0.45, 0.12, 0.12, 0.88)
+		fond.color = Color(0.227, 0.0, 0.0, 0.878)
 	couche.add_child(fond)
 	fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 

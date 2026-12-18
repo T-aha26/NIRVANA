@@ -4,7 +4,7 @@ extends Node2D
 ## A l'arret, les Avelo se regroupent derriere Zana et tournent doucement.
 ## Chaque Avelo eclaire le sol sous lui (reflet).
 
-var joueur: Joueur
+var joueur: CharacterBody2D
 var indice := 0
 var total := 1
 
@@ -65,7 +65,7 @@ func _process(delta: float) -> void:
 		_melange = move_toward(_melange, 1.0 if marche else 0.0, vitesse_transition * delta)
 
 		# A l'arret : petit groupe qui tourne derriere Zana
-		var derriere := -joueur.direction_regard() * ecart_arriere
+		var derriere: Vector2 = -joueur.direction_regard() * ecart_arriere
 		var angle := _t * vitesse_rotation + TAU * indice / float(total)
 		var orbite := Vector2(cos(angle), sin(angle) * 0.5) * rayon_groupe
 		var obj_groupe := joueur.global_position + Vector2(0, -hauteur) + derriere + orbite
