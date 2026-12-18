@@ -143,3 +143,10 @@ func _maj_hud() -> void:
 
 func _on_objet_ajoute(_nom: String) -> void:
 	_maj_hud()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if get_tree().paused or Dialogue.actif or Transition.occupe:
+		return
+	add_child(preload("res://scenes/pause.tscn").instantiate())
