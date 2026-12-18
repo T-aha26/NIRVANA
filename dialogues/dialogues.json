@@ -42,10 +42,22 @@
 	  ]
 	]
   },
-  "salle_fuite": {
+	"salle_fuite": {
 	"nom": "Narration",
 	"lignes": [
       "La silhouette disparaît dans l'obscurité."
+	]
+  },
+  "zana_pensee": {
+	"nom": "ZANA — Pensée",
+	"lignes": [
+      "Ce combat m'a affaibli... Le toaka gasy pourrait me donner la force nécessaire, mais chaque instant compte pour les Avelo."
+	]
+  },
+  "zana_choix": {
+	"nom": "Narration",
+	"lignes": [
+      "Deux chemins s'offrent à lui : poursuivre sans attendre ou chercher une force supplémentaire."
 	]
   }
 }

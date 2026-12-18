@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bd4gktl3ux0t3"]
 
-[ext_resource type="Script" path="res://scripts/pnj.gd" id="1"]
+[ext_resource type="Script" uid="uid://dndm1skw7ekdf" path="res://scripts/pnj.gd" id="1"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 34.0
 
-[node name="Pnj" type="Area2D"]
+[node name="Pnj" type="Area2D" unique_id=446614196]
 script = ExtResource("1")
 
-[node name="Forme" type="CollisionShape2D" parent="."]
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=176598854]
 shape = SubResource("1")

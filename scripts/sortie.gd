@@ -11,6 +11,7 @@ extends Area2D
 @export var point_arrivee := "Depart"
 @export var libelle := "Sortie"
 @export var drapeau_requis := ""
+@export var drapeau_a_poser := ""
 @export var message_bloque := "Ce passage est ferme pour le moment."
 @export var taille := Vector2(160, 160)
 ## Si la destination est un minijeu : son nom unique.
@@ -49,6 +50,9 @@ func _on_body_entered(corps: Node2D) -> void:
 	if minijeu_nom != "":
 		GameState.minijeu_en_cours = minijeu_nom
 		GameState.lieu_retour = retour_apres_minijeu if retour_apres_minijeu != "" else get_tree().current_scene.scene_file_path
+	if drapeau_a_poser != "":
+		GameState.poser_drapeau(drapeau_a_poser)
+
 	GameState.point_arrivee = point_arrivee
 	Transition.aller_vers(destination)
 

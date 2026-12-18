@@ -36,6 +36,7 @@ func _ready() -> void:
 	_sequence_arrivee()
 
 
+
 func _sequence_arrivee() -> void:
 	# Attend la fin du fondu d'ouverture avant de commencer.
 	await get_tree().process_frame
@@ -51,6 +52,12 @@ func _sequence_arrivee() -> void:
 			await Dialogue.jouer("zana_gardien")
 		else:
 			await Dialogue.jouer(dialogue_arrivee)
+
+	# Scene 3 : choix de Zana apres le purificatoire.
+	if nom_lieu == "carte" and GameState.a_drapeau("scene3_a_lancer"):
+		GameState.poser_drapeau("scene3_a_lancer", false)
+		await Dialogue.jouer("zana_pensee")
+		await Dialogue.jouer("zana_choix")
 
 	if minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
 		lancer_minijeu()
