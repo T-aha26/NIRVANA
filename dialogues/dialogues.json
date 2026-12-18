@@ -1,3 +1,4 @@
+
 {
   "zana_rencontre": {
 	"nom": "Narration",
@@ -15,6 +16,36 @@
 	"nom": "ZANA",
 	"lignes": [
       "Je suis votre gardien ; je vous accompagnerai jusqu'à l'au-delà pour que vous puissiez enfin reposer en paix."
+	]
+  },
+  "salle_intro": {
+	"nom": "KINAOLY",
+	"lignes": [
+	  "Zana... je t'en prie, laisse-moi quelques âmes ; ma faim devient insupportable et je ne veux pas disparaître.",
+	  [
+		"ZANA",
+        "Je comprends ta souffrance, mais je ne sacrifierai pas ces âmes pour te maintenir en vie."
+	  ],
+	  [
+		"KINAOLY",
+        "Alors pardonne-moi... je n'ai plus d'autre choix."
+	  ]
+	]
+  },
+  "salle_apres": {
+	"nom": "KINAOLY",
+	"lignes": [
+	  "Encore une fois... je n'ai pas réussi à me nourrir.",
+	  [
+		"ZANA",
+        "Tant que je serai là, tu ne les toucheras pas."
+	  ]
+	]
+  },
+  "salle_fuite": {
+	"nom": "Narration",
+	"lignes": [
+      "La silhouette disparaît dans l'obscurité."
 	]
   }
 }
