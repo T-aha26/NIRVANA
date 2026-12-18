@@ -18,7 +18,8 @@ var _donnees: Dictionary = {}
 var _lignes: Array = []
 var _index := 0
 var _effets: Dictionary = {}
-var _panneau: PanelContainer
+var _panneau: Control
+var _plaque: TextureRect
 var _label_nom: Label
 var _label_texte: Label
 var _tween: Tween
@@ -51,7 +52,7 @@ func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 	_effets = effets
 	_index = 0
 	_label_nom.text = nom
-	_label_nom.visible = nom != ""
+	_plaque.visible = nom != ""
 	_panneau.visible = true
 	_afficher_ligne()
 	await dialogue_fini
@@ -113,39 +114,40 @@ func _charger() -> void:
 
 
 func _construire() -> void:
-	_panneau = PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("222E76")
-	style.set_corner_radius_all(14)
-	style.set_content_margin_all(18)
-	_panneau.add_theme_stylebox_override("panel", style)
+	# Root: invisible control covering the whole screen
+	_panneau = Control.new()
+	_panneau.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panneau)
-	_panneau.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_panneau.offset_left = 40
-	_panneau.offset_right = -40
-	_panneau.offset_top = -200
-	_panneau.offset_bottom = -30
-	_panneau.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_panneau.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	var boite := VBoxContainer.new()
-	boite.add_theme_constant_override("separation", 6)
-	_panneau.add_child(boite)
+	# Dialogue box: the 1280 x 720 image, as it is
+	var cadre := TextureRect.new()
+	cadre.texture = preload("res://assets/interface/dialogue.png")
+	cadre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cadre.position = Vector2(0, 0)
+	_panneau.add_child(cadre)
 
-	_label_nom = Label.new()
-	_label_nom.add_theme_font_size_override("font_size", 24)
-	_label_nom.add_theme_color_override("font_color", Color("76B729"))
-	boite.add_child(_label_nom)
-
+	# Text zone inside the box
 	_label_texte = Label.new()
+	_label_texte.position = Vector2(140, 552)
+	_label_texte.size = Vector2(1000, 100)
 	_label_texte.add_theme_font_size_override("font_size", 26)
 	_label_texte.add_theme_color_override("font_color", Color.WHITE)
 	_label_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label_texte.custom_minimum_size = Vector2(1100, 70)
-	boite.add_child(_label_texte)
+	_panneau.add_child(_label_texte)
 
-	var aide := Label.new()
-	aide.text = "Appuyez sur E, Espace ou Entree"
-	aide.add_theme_font_size_override("font_size", 16)
-	aide.add_theme_color_override("font_color", Color(1, 1, 1, 0.6))
-	aide.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	boite.add_child(aide)
+	# Name plate, above the box on the left
+	_plaque = TextureRect.new()
+	_plaque.texture = preload("res://assets/interface/nom.png")
+	_plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_plaque.position = Vector2(92, 432)
+	_panneau.add_child(_plaque)
+
+	_label_nom = Label.new()
+	_label_nom.position = Vector2(34, 33)    # left part of the plate, before the ornament
+	_label_nom.size = Vector2(160, 71)
+	_label_nom.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label_nom.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_label_nom.add_theme_font_size_override("font_size", 22)
+	_label_nom.add_theme_color_override("font_color", Color("222222"))
+	_plaque.add_child(_label_nom)
