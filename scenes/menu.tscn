@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://gt88phkbky27"]
+
+[ext_resource type="Script" uid="uid://0dvia3ycxx5a" path="res://scripts/menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://diye60hfisbem" path="res://assets/interface/curseur.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dkkirisc6glc8" path="res://assets/logo/logo.png" id="2_con2f"]
+
+[node name="Menu" type="Node" unique_id=1950045299]
+script = ExtResource("1")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1549498378]
+layer = 10
+
+[node name="Voile" type="ColorRect" parent="UI" unique_id=1129412890]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Logo" type="TextureRect" parent="UI" unique_id=1560508297]
+offset_left = 76.0
+offset_top = 209.0
+offset_right = 364.0
+offset_bottom = 508.0
+mouse_filter = 2
+texture = ExtResource("2_con2f")
+
+[node name="Titre" type="Label" parent="UI" unique_id=29966292]
+offset_left = 170.0
+offset_top = 290.0
+offset_right = 700.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 110
+text = "Nirvana"
+vertical_alignment = 1
+
+[node name="Curseur" type="TextureRect" parent="UI" unique_id=1224912062]
+offset_left = 950.0
+offset_top = 484.0
+offset_right = 1229.0
+offset_bottom = 602.0
+mouse_filter = 2
+texture = ExtResource("2")
+
+[node name="Jouer" type="Label" parent="UI" unique_id=1442113199]
+offset_left = 985.0
+offset_top = 513.0
+offset_right = 1165.0
+offset_bottom = 571.0
+theme_override_font_sizes/font_size = 40
+text = "Jouer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quitter" type="Label" parent="UI" unique_id=584797041]
+offset_left = 985.0
+offset_top = 581.0
+offset_right = 1165.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 40
+text = "Quitter"
+horizontal_alignment = 1
+vertical_alignment = 1
