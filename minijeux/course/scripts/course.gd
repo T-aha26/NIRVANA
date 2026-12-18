@@ -4,12 +4,23 @@ extends Minijeu
 @export var vies := 3
 
 
+var flash_arrivee: ColorRect
+var camera: Camera2D
+var offset_camera: Vector2
+var tween_camera: Tween
+var lecteur_audio: AudioStreamPlayer
+var fin_en_cours := false
+
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	$Joueur.touche.connect(_on_joueur_touche)
 	$Arrivee.atteinte.connect(_on_arrivee)
+	camera = $Joueur/Camera
+	offset_camera = camera.offset
+	_creer_effets_arrivee()
 	_creer_murs()
 	_maj_vies()
+	$StartSound.play()
 
 
 func _on_joueur_touche() -> void:
@@ -26,12 +37,18 @@ func _on_arrivee() -> void:
 
 
 func _finir(reussi: bool) -> void:
-	if _termine:
-		return
+	if _termine or fin_en_cours: return
+	fin_en_cours = true
+
 	for noeud in [$Joueur, $Projectiles]:
 		noeud.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
-	terminer(reussi, vies)
 
+	if reussi:
+		effet_arrivee()
+		$SonVictoire.play()
+		await get_tree().create_timer(0.45).timeout
+
+	terminer(reussi, vies)
 
 func _maj_vies() -> void:
 	$HUD/Vies.text = "Vies : %d" % vies
@@ -67,3 +84,30 @@ func _creer_murs() -> void:
 			points.append(Iso.project(p))
 		mur.polygon = points
 		murs.add_child(mur)
+		
+func _creer_effets_arrivee():
+	var couche := CanvasLayer.new()
+	couche.layer = 10
+	add_child(couche)
+
+	flash_arrivee = ColorRect.new()
+	flash_arrivee.color = Color(1, 1, 1, 0)
+	flash_arrivee.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash_arrivee.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	couche.add_child(flash_arrivee)
+
+	
+func effet_arrivee():
+	# Flash blanc
+	var flash := create_tween()
+	flash.tween_property(flash_arrivee, "color:a", 0.35, 0.05)
+	flash.tween_property(flash_arrivee, "color:a", 0.0, 0.3)
+
+	# Secousse de caméra
+	if tween_camera and tween_camera.is_running(): tween_camera.kill()
+	camera.offset = offset_camera
+	tween_camera = create_tween()
+	tween_camera.tween_property(camera, "offset", offset_camera + Vector2(8, -5), 0.04)
+	tween_camera.tween_property(camera, "offset", offset_camera + Vector2(-6, 4), 0.04)
+	tween_camera.tween_property(camera, "offset", offset_camera + Vector2(3, -2), 0.04)
+	tween_camera.tween_property(camera, "offset", offset_camera, 0.12)

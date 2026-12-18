@@ -8,7 +8,6 @@
 script = ExtResource("1")
 nom_lieu = "carte"
 titre = "La carte"
-dialogue_arrivee = "carte_intro"
 taille_ecran = Vector2(960, 1280)
 
 [node name="Depart" type="Marker2D" parent="." unique_id=328811160]
@@ -35,23 +34,22 @@ taille = Vector2(100, 10)
 position = Vector2(480, 0)
 destination = "res://minijeux/boss/scenes/boss.tscn"
 libelle = "Boss"
-message_bloque = "Il faut d'abord aider Rado au marche."
+minijeu_nom = "boss"
 taille = Vector2(250, 10)
 
 [node name="course" parent="." unique_id=369120417 instance=ExtResource("3")]
 position = Vector2(0, 850)
-destination = "uid://dvcvdy5l33i2u"
+destination = "res://minijeux/course/scenes/course.tscn"
+point_arrivee = "retourcourse"
 libelle = "Course"
-message_bloque = "Il faut d'abord aider Soa a la riviere."
+minijeu_nom = "course"
+ferme_apres_essai = true
 taille = Vector2(10, 150)
 
 [node name="course2" parent="." unique_id=40316427 instance=ExtResource("3")]
 position = Vector2(0, 243)
-destination = "uid://dvcvdy5l33i2u"
-point_arrivee = "Return"
-libelle = "Course"
-drapeau_requis = "minijeu_course_reussi"
-message_bloque = "Il faut d'abord aider Soa a la riviere."
+libelle = "Sortie"
+toujours_ferme = true
 taille = Vector2(10, 150)
 
 [node name="Joueur" parent="." unique_id=1865537214 instance=ExtResource("2")]

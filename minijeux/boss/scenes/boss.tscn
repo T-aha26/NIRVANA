@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/arene.tscn" id="arene"]
 [ext_resource type="Script" uid="uid://drvnf6yn1aksv" path="res://minijeux/boss/scripts/boss.gd" id="boss"]
-[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="joueur"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://scenes/joueur.tscn" id="joueur"]
 [ext_resource type="Script" uid="uid://cupdmsla08hv1" path="res://minijeux/boss/scripts/lanceur.gd" id="lanceur"]
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/poing.tscn" id="poing"]
 
@@ -20,10 +20,11 @@ scale = Vector2(2, 2)
 y_sort_enabled = true
 script = ExtResource("lanceur")
 vitesse = 375.0
-avertissement = 0.8
+avertissement = 0.65
 
 [node name="Joueur" parent="." unique_id=967198183 instance=ExtResource("joueur")]
 position = Vector2(328, 368)
+vitesse = 250.0
 
 [node name="Camera" type="Camera2D" parent="." unique_id=832425237]
 position = Vector2(472, 296)

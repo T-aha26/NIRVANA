@@ -58,7 +58,13 @@ func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 
 
 func _afficher_ligne() -> void:
-	var texte := str(_lignes[_index])
+	# Une replique est un texte, ou ["Nom", "texte"] pour changer de personnage.
+	var ligne = _lignes[_index]
+	if ligne is Array:
+		_label_nom.text = ligne[0]
+		_label_nom.visible = true
+		ligne = ligne[1]
+	var texte := str(ligne)
 	_label_texte.text = texte
 	_label_texte.visible_ratio = 0.0
 	if _tween:

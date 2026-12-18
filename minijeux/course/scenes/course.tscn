@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://d0riasy6p6ig6"]
 
+[ext_resource type="AudioStream" uid="uid://dilhlu038yyyv" path="res://sons/universfield-level-up-08-402152.mp3" id="8_xesu2"]
+[ext_resource type="AudioStream" uid="uid://bwc6cl22ljlmq" path="res://sons/freesound_gamestudio-magical-reveal-start-388923.mp3" id="9_dgs8o"]
+[ext_resource type="AudioStream" uid="uid://crhvfmxnk0u2l" path="res://sons/freesound_community-concrete-footsteps-1-6265.mp3" id="10_dgs8o"]
+[ext_resource type="AudioStream" uid="uid://178wrceh742g" path="res://sons/DEBRIS_ROCKLRG2.WAV" id="11_8sy60"]
+[ext_resource type="AudioStream" uid="uid://itol3bnf0k2l" path="res://sons/STONEBIGFIGGROUNDEXP1.WAV" id="12_i5jqo"]
 [ext_resource type="PackedScene" path="res://minijeux/course/scenes/arrivee.tscn" id="arrivee"]
 [ext_resource type="Script" uid="uid://holx6yqbhg1o" path="res://minijeux/course/scripts/course.gd" id="course"]
 [ext_resource type="PackedScene" path="res://minijeux/course/scenes/declencheur.tscn" id="declencheur"]
@@ -233,6 +238,8 @@ projectiles = Array[NodePath]([NodePath("../../Projectiles/P8a"), NodePath("../.
 
 [node name="Joueur" parent="." unique_id=38729262 instance=ExtResource("joueur_course")]
 position = Vector2(337.5, 3395.3)
+acceleration = null
+deceleration = null
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1969689882]
 
@@ -243,6 +250,22 @@ offset_right = 224.0
 offset_bottom = 56.0
 theme_override_font_sizes/font_size = 28
 text = "Vies : 3"
+
+[node name="SonVictoire" type="AudioStreamPlayer" parent="." unique_id=1082533748]
+stream = ExtResource("8_xesu2")
+
+[node name="StartSound" type="AudioStreamPlayer" parent="." unique_id=797281708]
+stream = ExtResource("9_dgs8o")
+
+[node name="SonPas" type="AudioStreamPlayer" parent="." unique_id=1582396466]
+stream = ExtResource("10_dgs8o")
+
+[node name="SonPillier" type="AudioStreamPlayer" parent="." unique_id=298154192]
+stream = ExtResource("11_8sy60")
+
+[node name="SonImpact" type="AudioStreamPlayer" parent="." unique_id=427056201]
+stream = ExtResource("12_i5jqo")
+volume_db = -6.551
 
 [editable path="Projectiles/P1a"]
 [editable path="Projectiles/P1b"]

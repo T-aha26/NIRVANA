@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmp1hpndcbcsq"]
 
 [ext_resource type="Script" uid="uid://u6ln10176iei" path="res://scripts/lieu.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 
 [node name="Couloir" type="Node2D" unique_id=545996907]

@@ -1,80 +1,140 @@
 {
-"salle_intro": {
-  "nom": "Tanana",
-  "lignes": ["The hands want the candle.", "Protect it until the end!"]
-},
-"salle_apres": {
-  "nom": "Tanana",
-  "lignes": ["Well done. The door is open."]
-},
+  "salle_intro": {
+    "nom": "L'esprit affamé",
+    "lignes": [
+      "Passeur... j'ai faim. Donne-moi une de ces âmes.",
+      [
+        "Zana",
+        "Non. Je les conduis vers l'au-delà, toutes."
+      ],
+      [
+        "L'esprit affamé",
+        "Je ne veux pas leur faire de mal. Mais sans elles, je disparais. Je n'ai pas le choix."
+      ],
+      [
+        "Zana",
+        "Alors je les protégerai."
+      ],
+      [
+        "L'esprit affamé",
+        "Essaie donc."
+      ]
+    ]
+  },
+  "salle_apres": {
+    "nom": "L'esprit affamé",
+    "lignes": [
+      "Tu les as toutes gardées...",
+      [
+        "Zana",
+        "Elles ne sont pas à prendre."
+      ],
+      [
+        "L'esprit affamé",
+        "Alors la faim continuera."
+      ]
+    ]
+  },
   "carte_intro": {
-	"nom": "Narrateur",
-	"lignes": [
-	  "Bienvenue ! Trois lieux t'attendent : le marche, la riviere et la colline.",
-	  "Deplace-toi avec les fleches ou ZQSD. Appuie sur E pour parler ou agir.",
-      "Commence par le marche."
-	]
+    "nom": "Zana",
+    "lignes": [
+      "Plusieurs portes... Il est passé par ici."
+    ]
   },
   "marche_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
-	  "Le marche est en pleine effervescence.",
+    "nom": "Narrateur",
+    "lignes": [
+      "Le marche est en pleine effervescence.",
       "Rado semble avoir besoin d'aide pour trier sa marchandise."
-	]
+    ]
   },
   "marche_rado": {
-	"nom": "Rado",
-	"lignes": [
-	  "Bonjour ! Mes paniers sont tous melanges.",
+    "nom": "Rado",
+    "lignes": [
+      "Bonjour ! Mes paniers sont tous melanges.",
       "Va voir la borne 'Defi' : trie les fruits murs a gauche, les abimes a droite."
-	]
+    ]
   },
   "marche_rado_apres": {
-	"nom": "Rado",
-	"lignes": [
-	  "Merci, tu m'as sauve la matinee !",
+    "nom": "Rado",
+    "lignes": [
+      "Merci, tu m'as sauve la matinee !",
       "Prends cette cle de bois. Elle ouvrira le chemin de la riviere."
-	],
-	"donne_objet": "Cle de bois"
+    ],
+    "donne_objet": "Cle de bois"
   },
   "riviere_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
+    "nom": "Narrateur",
+    "lignes": [
       "L'eau coule doucement. Soa peche sur la berge."
-	]
+    ]
   },
   "riviere_soa": {
-	"nom": "Soa",
-	"lignes": [
+    "nom": "Soa",
+    "lignes": [
       "Les poissons ne mordent plus. Peux-tu m'aider a trier mes prises ?"
-	]
+    ]
   },
   "riviere_soa_apres": {
-	"nom": "Soa",
-	"lignes": [
-	  "Bravo ! Voici une plume de heron, un porte-bonheur.",
+    "nom": "Soa",
+    "lignes": [
+      "Bravo ! Voici une plume de heron, un porte-bonheur.",
       "Tojo t'attend en haut de la colline."
-	],
-	"donne_objet": "Plume de heron"
+    ],
+    "donne_objet": "Plume de heron"
   },
   "colline_arrivee": {
-	"nom": "Narrateur",
-	"lignes": [
+    "nom": "Narrateur",
+    "lignes": [
       "Le vent souffle fort au sommet. Tojo regarde l'horizon."
-	]
+    ]
   },
   "colline_tojo": {
-	"nom": "Tojo",
-	"lignes": [
+    "nom": "Tojo",
+    "lignes": [
       "Tu as fait un long chemin. Un dernier defi, et l'histoire est complete."
-	]
+    ]
   },
   "colline_tojo_apres": {
-	"nom": "Tojo",
-	"lignes": [
-	  "Tu as reuni tous les indices.",
+    "nom": "Tojo",
+    "lignes": [
+      "Tu as reuni tous les indices.",
       "Voici la fin de cet exemple. A vous d'ecrire la vraie histoire !"
-	],
-	"pose_drapeau": "fin_jeu"
+    ],
+    "pose_drapeau": "fin_jeu"
+  },
+  "salle_fuite": {
+    "nom": "Zana",
+    "lignes": [
+      "Il s'enfuit. Je dois le retrouver avant qu'il ne s'attaque à d'autres âmes."
+    ]
+  },
+  "fin_survie": {
+    "nom": "Zana",
+    "lignes": [
+      "C'est terminé. Les âmes sont libres.",
+      "Venez, je vous conduis. Ma tâche continue."
+    ]
+  },
+  "fin_amere": {
+    "nom": "Zana",
+    "lignes": [
+      "Les âmes sont sauvées...",
+      "Mais ce bonus... c'était une potion. Elle m'a aidé, et elle me consume.",
+      [
+        "Les esprits",
+        "Zana ? Cette fois, c'est nous qui t'accompagnons."
+      ]
+    ]
+  },
+  "fin_defaite": {
+    "nom": "L'esprit affamé",
+    "lignes": [
+      "Pardonne-moi, passeur. J'avais trop faim.",
+      [
+        "Zana",
+        "Les âmes... je n'ai pas pu les protéger."
+      ]
+    ]
   }
 }

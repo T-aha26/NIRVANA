@@ -23,12 +23,17 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 GameState="*res://scripts/game_state.gd"
 Transition="*res://scripts/transition.gd"
 Dialogue="*res://scripts/dialogue.gd"
+Juicee="*uid://b36fwfvmmv0xc"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/juicee/plugin.cfg")
 
 [rendering]
 
