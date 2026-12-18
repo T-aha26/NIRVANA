@@ -3,13 +3,36 @@
 [ext_resource type="Script" uid="uid://u6ln10176iei" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dx7buvc6x665t" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="son_fond"]
+[ext_resource type="Texture2D" uid="uid://cu253ndal0jdw" path="res://assets/carte/sol.png" id="5_cuy7g"]
+[ext_resource type="Shader" uid="uid://cmtniqh4hsuga" path="res://scenes/fond_brume.gdshader" id="6_8t8tj"]
+[ext_resource type="Texture2D" uid="uid://biroql6iq2k2c" path="res://assets/purification/murs/coin_mur.png" id="7_4esn3"]
+[ext_resource type="Texture2D" uid="uid://b8trdmhbwgm8v" path="res://assets/purification/murs/fenetre_mur_gauche.png" id="8_er8x3"]
+[ext_resource type="Texture2D" uid="uid://crjamx6bbdy0j" path="res://assets/purification/murs/portail.png" id="9_mjvpa"]
+[ext_resource type="Texture2D" uid="uid://c57sotud1ent7" path="res://assets/purification/deco/pilier2.png" id="10_mjvpa"]
+[ext_resource type="Texture2D" uid="uid://so1duwfi6pu6" path="res://assets/purification/murs/mur_gauche.png" id="11_j0yit"]
+[ext_resource type="Texture2D" uid="uid://b0ffnc73l7jno" path="res://assets/purification/murs/mur_droite.png" id="12_mjvpa"]
+[ext_resource type="Texture2D" uid="uid://dpenftvu3e777" path="res://assets/purification/deco/banneer.png" id="13_j4rc6"]
+[ext_resource type="PackedScene" uid="uid://brlpopbiuyw53" path="res://scenes/son_fond.tscn" id="son_fond"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gxdxr"]
+shader = ExtResource("6_8t8tj")
+shader_parameter/couleur_fond = Color(0, 0, 0, 1)
+shader_parameter/couleur_ruban = Color(0.21950102, 0.21950102, 0.21950093, 1)
+shader_parameter/vitesse = 0.026
+shader_parameter/echelle = 4.0
+shader_parameter/nb_rubans = 10.0
+shader_parameter/intensite = 0.2
+shader_parameter/taille_pixel = 3.0
+shader_parameter/niveaux = 3.0
+shader_parameter/fps = 10.0
 
 [node name="Carte" type="Node2D" unique_id=1586192316]
 script = ExtResource("1")
 nom_lieu = "carte"
 titre = "La carte"
+couleur_hud = Color(1, 1, 1, 1)
 taille_ecran = Vector2(960, 1280)
+afficher_sol_auto = false
 
 [node name="Depart" type="Marker2D" parent="." unique_id=328811160]
 position = Vector2(480, 1200)
@@ -56,6 +79,7 @@ taille = Vector2(10, 150)
 minijeu_nom = "course"
 
 [node name="Joueur" parent="." unique_id=1865537214 instance=ExtResource("2")]
+z_index = 3
 position = Vector2(480, 1200)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=587569822]
@@ -63,3 +87,80 @@ position = Vector2(376, 416)
 zoom = Vector2(0.9, 0.9)
 
 [node name="SonFond" parent="." unique_id=954086050 instance=ExtResource("son_fond")]
+
+[node name="SolArt" type="Sprite2D" parent="." unique_id=499729611]
+position = Vector2(0, 9)
+texture = ExtResource("5_cuy7g")
+centered = false
+offset = Vector2(-296, 80)
+
+[node name="Fond" type="CanvasLayer" parent="." unique_id=852751391]
+layer = -10
+
+[node name="Brume" type="ColorRect" parent="Fond" unique_id=332490110]
+material = SubResource("ShaderMaterial_gxdxr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="murs" type="Node2D" parent="." unique_id=548140871]
+
+[node name="Sprite2D" type="Sprite2D" parent="murs" unique_id=1085883645]
+
+[node name="CoinMur" type="Sprite2D" parent="murs" unique_id=1345762161]
+position = Vector2(399, 37)
+scale = Vector2(1.627451, 1.627451)
+texture = ExtResource("7_4esn3")
+
+[node name="FenetreMurGauche" type="Sprite2D" parent="murs" unique_id=1296001267]
+z_index = 2
+position = Vector2(-7, 218)
+scale = Vector2(1.9166665, 1.9166665)
+texture = ExtResource("8_er8x3")
+
+[node name="FenetreMurGauche2" type="Sprite2D" parent="murs" unique_id=867998303]
+position = Vector2(244, 92)
+scale = Vector2(1.754902, 1.754902)
+texture = ExtResource("8_er8x3")
+
+[node name="Pilier1" type="Sprite2D" parent="murs" unique_id=1311113606]
+z_index = 2
+position = Vector2(723, 122)
+scale = Vector2(1.5, 1.4999999)
+texture = ExtResource("9_mjvpa")
+
+[node name="Pilier2" type="Sprite2D" parent="." unique_id=2141443112]
+z_index = 2
+position = Vector2(1077.125, 380.13498)
+scale = Vector2(1.4749995, 1.4749997)
+texture = ExtResource("10_mjvpa")
+
+[node name="MurGauche" type="Sprite2D" parent="." unique_id=1700925940]
+position = Vector2(-120.00001, 269)
+scale = Vector2(1.8177088, 1.8177092)
+texture = ExtResource("11_j0yit")
+
+[node name="MurDroite" type="Sprite2D" parent="." unique_id=2098731915]
+position = Vector2(519, 68)
+scale = Vector2(1.7784091, 1.7784091)
+texture = ExtResource("12_mjvpa")
+
+[node name="MurGauche2" type="Sprite2D" parent="." unique_id=400537890]
+position = Vector2(100.00001, 165)
+scale = Vector2(1.6484375, 1.6484375)
+texture = ExtResource("11_j0yit")
+
+[node name="Banneer" type="Sprite2D" parent="." unique_id=3913596]
+position = Vector2(887.9999, 278)
+scale = Vector2(1.0441177, 1.0507246)
+texture = ExtResource("13_j4rc6")
+
+[node name="Pilier3" type="Sprite2D" parent="." unique_id=2136082067]
+position = Vector2(-243, 371.99997)
+scale = Vector2(1.56, 1.5600001)
+texture = ExtResource("10_mjvpa")
