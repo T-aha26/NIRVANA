@@ -48,7 +48,7 @@ func _ready() -> void:
 	_poing.impact.connect(_jouer_son.bind("SonImpact"))
 	_poing.termine.connect(_preparer_salves)
 	_poing.impact.connect(_arreter_son_charge)
-	_poing.termine.connect(_preparer_salves)
+	
 	_preparer_salves()
 	_maj_hud()
 
