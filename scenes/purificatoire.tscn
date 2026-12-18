@@ -1,11 +1,79 @@
 [gd_scene format=3 uid="uid://xk66j63t0haw"]
 
-[ext_resource type="Script" path="res://scripts/purificatoire.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="Script" uid="uid://0x6qnqfy3bcq" path="res://scripts/purificatoire.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://53cfay4urlxr" path="res://assets/kinaoly/kinaoly_idle_back_right.png" id="4_5wdyu"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://pxp5sb72qwkv" path="res://assets/kinaoly/kinaoly_idle_front_right.png" id="5_pv6rx"]
+[ext_resource type="Texture2D" uid="uid://c128a14co47yn" path="res://assets/kinaoly/kinaoly_walk_back_right_0.png" id="6_kt1at"]
+[ext_resource type="Texture2D" uid="uid://bjctxd6wum5dy" path="res://assets/kinaoly/kinaoly_walk_back_right_1.png" id="7_s6bjn"]
+[ext_resource type="Texture2D" uid="uid://dg6i6fglas1or" path="res://assets/kinaoly/kinaoly_walk_back_right_2.png" id="8_hqx8n"]
+[ext_resource type="Texture2D" uid="uid://dloay3c3y2ari" path="res://assets/kinaoly/kinaoly_walk_back_right_3.png" id="9_va07q"]
+[ext_resource type="Texture2D" uid="uid://bjtb22r0teini" path="res://assets/kinaoly/kinaoly_walk_front_left_0.png" id="10_s4208"]
+[ext_resource type="Texture2D" uid="uid://dtuqajuhh55xv" path="res://assets/kinaoly/kinaoly_walk_front_left_1.png" id="11_tued5"]
+[ext_resource type="Texture2D" uid="uid://cot654pmwjnxf" path="res://assets/kinaoly/kinaoly_walk_front_left_2.png" id="12_3jo3r"]
+[ext_resource type="Texture2D" uid="uid://bwhjeqe5j1gtn" path="res://assets/kinaoly/kinaoly_walk_front_left_3.png" id="13_k0gde"]
 [ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="son_fond"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8u7uy"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_5wdyu")
+}],
+"loop": 1,
+"name": &"idle_back_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_pv6rx")
+}],
+"loop": 1,
+"name": &"idle_front_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_kt1at")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_s6bjn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hqx8n")
+}, {
+"duration": 1.1,
+"texture": ExtResource("9_va07q")
+}],
+"loop": 1,
+"name": &"walk_back_right",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_s4208")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_tued5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3jo3r")
+}, {
+"duration": 1.4,
+"texture": ExtResource("13_k0gde")
+}],
+"loop": 1,
+"name": &"walk_front_left",
+"speed": 6.0
+}]
 
 [node name="Purificatoire" type="Node2D" unique_id=1976847900]
 script = ExtResource("1")
@@ -39,9 +107,15 @@ taille = Vector2(100, 10)
 
 [node name="PnjRado" parent="." unique_id=1776378537 instance=ExtResource("3")]
 position = Vector2(480, 480)
-nom_affiche = "L'esprit affame"
+nom_affiche = "???"
 dialogue_id = "salle_intro"
 couleur = Color(0.894, 0.341, 0.18, 1)
+dessin_par_defaut = false
+hauteur_texte = 120.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="PnjRado" unique_id=455029679]
+sprite_frames = SubResource("SpriteFrames_8u7uy")
+animation = &"idle_front_right"
 
 [node name="Borne" parent="." unique_id=852728029 instance=ExtResource("5")]
 position = Vector2(640, 480)
@@ -53,7 +127,7 @@ position = Vector2(480, 780)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=65189942]
 position = Vector2(472, 368)
 
-[node name="SonFond" parent="." instance=ExtResource("son_fond")]
+[node name="SonFond" parent="." unique_id=1161979588 instance=ExtResource("son_fond")]
 
-[node name="SonEau" type="AudioStreamPlayer" parent="."]
+[node name="SonEau" type="AudioStreamPlayer" parent="." unique_id=1275751990]
 autoplay = true

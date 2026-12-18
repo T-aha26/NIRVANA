@@ -32,6 +32,7 @@ func _cinematique() -> void:
 		bande.size = Vector2(1280, 80)
 		bandes.add_child(bande)
 	await Dialogue.jouer("salle_apres")
+	$PnjRado/Sprite.play("walk_back_right")
 	var fuite := create_tween().set_parallel(true)
 	fuite.tween_property($PnjRado, "position", Iso.project(Vector2(480, 0)), 1.6)
 	fuite.tween_property($PnjRado, "modulate:a", 0.0, 1.6)
