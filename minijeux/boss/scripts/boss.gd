@@ -38,8 +38,18 @@ func _jouer_son(nom: String) -> void:
 		son.play()
 
 
+
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
+
+	await get_tree().process_frame
+	while Transition.occupe:
+		await get_tree().process_frame
+
+	if not GameState.a_drapeau("confrontation_finale_vue"):
+		GameState.poser_drapeau("confrontation_finale_vue")
+		await Dialogue.jouer("confrontation_finale")
+
 	_creer_touche_attaque()
 	_vitesse_normale = _joueur.vitesse
 	_joueur.position = Iso.project(Vector2(360, 600))
@@ -48,9 +58,10 @@ func _ready() -> void:
 	_poing.impact.connect(_jouer_son.bind("SonImpact"))
 	_poing.termine.connect(_preparer_salves)
 	_poing.impact.connect(_arreter_son_charge)
-	
+
 	_preparer_salves()
 	_maj_hud()
+
 
 
 func _physics_process(delta: float) -> void:
@@ -131,16 +142,21 @@ func _boire() -> void:
 	_maj_hud()
 
 
+
 func retour() -> void:
 	$SonFond.stop()
 	$SonVictoire.stop()
 	$SonFin.stop()
 
 	GameState.minijeu_en_cours = ""
+
 	if vies <= 0:
 		GameState.aller_a_la_fin("defaite")
+	elif _bonus_utilise:
+		GameState.aller_a_la_fin("sacrifice")
 	else:
-		GameState.aller_a_la_fin("amere" if _bonus_utilise else "survie")
+		GameState.aller_a_la_fin("victoire")
+
 
 func _perdre_vie() -> void:
 	if _termine or _invincible > 0.0:

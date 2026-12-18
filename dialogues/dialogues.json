@@ -1,3 +1,4 @@
+
 {
   "zana_rencontre": {
 	"nom": "Mr. Nary",
@@ -76,6 +77,66 @@
 	  [
 		"Mr. Nary",
         "Zana poursuit sa route vers le portail."
+	  ]
+	]
+  },
+  "confrontation_finale": {
+	"nom": "KINAOLY",
+	"lignes": [
+	  "Je ne voulais pas en arriver là... mais si je ne me nourris pas, je finirai par disparaître.",
+	  [
+		"ZANA",
+        "Je ne peux pas te sauver en condamnant les autres ; laisse-moi donc mettre fin à cette souffrance."
+	  ],
+	  [
+		"Mr. Nary",
+        "Zana se prépare à affronter KINAOLY une dernière fois. Le destin des Avelo repose désormais sur ses épaules."
+	  ]
+	]
+  },
+  "defaite_finale": {
+	"nom": "KINAOLY",
+	"lignes": [
+	  "Pardonne-moi, Zana... je voulais seulement continuer à exister.",
+	  [
+		"Mr. Nary",
+        "Zana n'a pas réussi à vaincre KINAOLY. Les Avelo restent prisonniers de ce monde."
+	  ]
+	]
+  },
+  "fin_sacrifice": {
+	"nom": "AVELO",
+	"lignes": [
+	  "Zana ! Vous nous avez sauvés... mais pourquoi êtes-vous en train de disparaître ?",
+	  [
+		"ZANA",
+        "Ne vous retournez pas... votre chemin vers la paix vous attend."
+	  ],
+	  [
+		"Mr. Nary",
+        "Les Avelo rejoignirent l'au-delà. Zana avait accompli son devoir, au prix de sa propre existence."
+	  ]
+	]
+  },
+  "fin_victoire": {
+	"nom": "KINAOLY",
+	"lignes": [
+	  "Comment as-tu réussi... sans chercher davantage de puissance ?",
+	  [
+		"ZANA",
+        "Je n'avais pas besoin de devenir plus puissant ; je devais simplement tenir ma promesse."
+	  ],
+	  [
+		"AVELO",
+        "Merci, Zana... grâce à vous, nous pouvons enfin partir en paix."
+	  ],
+	  [
+		"ZANA",
+        "Alors allons-y, votre dernier voyage vous attend."
+	  ],
+	  [
+		"Mr. Nary",
+        "Zana avait protégé les Avelo sans perdre sa propre vie. Il avait accompli son devoir et pouvait continuer à veiller sur les âmes."
 	  ]
 	]
   }
