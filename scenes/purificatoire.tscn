@@ -14,6 +14,12 @@
 [ext_resource type="Texture2D" uid="uid://dtuqajuhh55xv" path="res://assets/kinaoly/kinaoly_walk_front_left_1.png" id="11_tued5"]
 [ext_resource type="Texture2D" uid="uid://cot654pmwjnxf" path="res://assets/kinaoly/kinaoly_walk_front_left_2.png" id="12_3jo3r"]
 [ext_resource type="Texture2D" uid="uid://bwhjeqe5j1gtn" path="res://assets/kinaoly/kinaoly_walk_front_left_3.png" id="13_k0gde"]
+[ext_resource type="Texture2D" uid="uid://cmfnhs47vkvvt" path="res://assets/purification/sol/bassin.png" id="16_hqx8n"]
+[ext_resource type="Texture2D" uid="uid://so1duwfi6pu6" path="res://assets/purification/murs/mur_gauche.png" id="16_pv6rx"]
+[ext_resource type="Texture2D" uid="uid://ddg81n4webehp" path="res://assets/purification/murs/mur_droite2.png" id="17_s6bjn"]
+[ext_resource type="Texture2D" uid="uid://b0ffnc73l7jno" path="res://assets/purification/murs/mur_droite.png" id="19_hqx8n"]
+[ext_resource type="Shader" uid="uid://cmtniqh4hsuga" path="res://scenes/fond_brume.gdshader" id="20_hqx8n"]
+[ext_resource type="Texture2D" uid="uid://b8trdmhbwgm8v" path="res://assets/purification/murs/fenetre_mur_gauche.png" id="20_va07q"]
 [ext_resource type="PackedScene" uid="uid://brlpopbiuyw53" path="res://scenes/son_fond.tscn" id="son_fond"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8u7uy"]
@@ -81,23 +87,40 @@ loop_mode = 1
 mix_rate = 48000
 stereo = true
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_va07q"]
+shader = ExtResource("20_hqx8n")
+shader_parameter/couleur_fond = Color(0, 0, 0, 1)
+shader_parameter/couleur_ruban = Color(0.21950102, 0.21950102, 0.21950093, 1)
+shader_parameter/vitesse = 0.026
+shader_parameter/echelle = 4.0
+shader_parameter/nb_rubans = 10.0
+shader_parameter/intensite = 0.2
+shader_parameter/taille_pixel = 3.0
+shader_parameter/niveaux = 3.0
+shader_parameter/fps = 10.0
+
 [node name="Purificatoire" type="Node2D" unique_id=1976847900]
 script = ExtResource("1")
 nom_lieu = "Purificatoire"
 titre = "La source purificatoire"
-couleur_fond = Color(0.961, 0.902, 0.784, 1)
+couleur_fond = Color(0.96, 0.90239996, 0.7872, 0)
+couleur_hud = Color(1, 1, 1, 1)
 dialogue_arrivee = "salle_intro"
 minijeu_scene = "uid://dd62atx2b1jd7"
 minijeu_nom = "tanana"
-taille_ecran = Vector2(960, 960)
+taille_ecran = Vector2(800, 800)
+afficher_sol_auto = false
 
 [node name="Depart" type="Marker2D" parent="." unique_id=184195955]
+visible = false
 position = Vector2(480, 780)
 
 [node name="Return" type="Marker2D" parent="." unique_id=1271639153]
+visible = false
 position = Vector2(480, 40)
 
 [node name="Retour" parent="." unique_id=461536558 instance=ExtResource("4")]
+visible = false
 position = Vector2(480, 960)
 destination = "uid://cmp1hpndcbcsq"
 point_arrivee = "Return"
@@ -105,6 +128,7 @@ libelle = "Vers le couloir"
 taille = Vector2(100, 10)
 
 [node name="Porte" parent="." unique_id=257747438 instance=ExtResource("4")]
+visible = false
 position = Vector2(480, 0)
 destination = "res://scenes/carte.tscn"
 libelle = "Porte"
@@ -138,3 +162,56 @@ position = Vector2(472, 368)
 stream = SubResource("AudioStreamWAV_p57ug")
 volume_db = -12.085
 autoplay = true
+
+[node name="AssetsPurification" type="Node2D" parent="." unique_id=1718455298]
+
+[node name="Sprite2D" type="Sprite2D" parent="AssetsPurification" unique_id=234263037]
+position = Vector2(477, 396)
+scale = Vector2(0.87360597, 0.87360597)
+texture = ExtResource("16_hqx8n")
+
+[node name="mur3" type="Sprite2D" parent="AssetsPurification" unique_id=1860175445]
+position = Vector2(490, 136)
+scale = Vector2(1.4038461, 1.403846)
+texture = ExtResource("17_s6bjn")
+
+[node name="mur2" type="Sprite2D" parent="AssetsPurification" unique_id=348763353]
+position = Vector2(313, 208.99998)
+scale = Vector2(1.1979167, 1.1979167)
+texture = ExtResource("16_pv6rx")
+
+[node name="mur" type="Sprite2D" parent="AssetsPurification" unique_id=1179540985]
+position = Vector2(154.00002, 286)
+scale = Vector2(1.28125, 1.2565789)
+texture = ExtResource("16_pv6rx")
+
+[node name="mur4" type="Sprite2D" parent="AssetsPurification" unique_id=1551660005]
+position = Vector2(584, 174)
+scale = Vector2(1.2954545, 1.2954545)
+texture = ExtResource("19_hqx8n")
+
+[node name="mur5" type="Sprite2D" parent="AssetsPurification" unique_id=597547107]
+position = Vector2(706, 236)
+scale = Vector2(1.2291665, 1.2291665)
+texture = ExtResource("16_pv6rx")
+flip_h = true
+
+[node name="deco" type="Sprite2D" parent="AssetsPurification" unique_id=1430715599]
+position = Vector2(637, 187.00002)
+scale = Vector2(1.6960784, 1.6960785)
+texture = ExtResource("20_va07q")
+flip_h = true
+
+[node name="Fond" type="CanvasLayer" parent="." unique_id=844345954]
+layer = -10
+
+[node name="Brume" type="ColorRect" parent="Fond" unique_id=1435526545]
+material = SubResource("ShaderMaterial_va07q")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
