@@ -1,9 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dg8j70hv6u34v"]
 
-[ext_resource type="Script" path="res://minijeux/course/scripts/declencheur.gd" id="1"]
+[ext_resource type="Script" uid="uid://cbt5pfcv6qc8w" path="res://minijeux/course/scripts/declencheur.gd" id="1"]
 
-[node name="Declencheur" type="Area2D"]
+[node name="Declencheur" type="Area2D" unique_id=732886138]
 script = ExtResource("1")
 
-[node name="Forme" type="CollisionShape2D" parent="."]
-
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=653577544]
