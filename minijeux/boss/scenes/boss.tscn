@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bmr2271vcivj4"]
 
+[ext_resource type="AudioStream" uid="uid://178wrceh742g" path="res://sons/DEBRIS_ROCKLRG2.WAV" id="6_iwh0i"]
+[ext_resource type="AudioStream" uid="uid://itol3bnf0k2l" path="res://sons/STONEBIGFIGGROUNDEXP1.WAV" id="7_nitii"]
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/arene.tscn" id="arene"]
 [ext_resource type="Script" uid="uid://drvnf6yn1aksv" path="res://minijeux/boss/scripts/boss.gd" id="boss"]
-[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://scenes/joueur.tscn" id="joueur"]
+[ext_resource type="PackedScene" uid="uid://dx7buvc6x665t" path="res://scenes/joueur.tscn" id="joueur"]
 [ext_resource type="Script" uid="uid://cupdmsla08hv1" path="res://minijeux/boss/scripts/lanceur.gd" id="lanceur"]
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/poing.tscn" id="poing"]
 
@@ -39,6 +41,8 @@ offset_right = 824.0
 offset_bottom = 56.0
 theme_override_font_sizes/font_size = 28
 
-[node name="SonPillier" type="AudioStreamPlayer" parent="."]
+[node name="SonPillier" type="AudioStreamPlayer" parent="." unique_id=289326968]
+stream = ExtResource("6_iwh0i")
 
-[node name="SonImpact" type="AudioStreamPlayer" parent="."]
+[node name="SonImpact" type="AudioStreamPlayer" parent="." unique_id=1473404164]
+stream = ExtResource("7_nitii")

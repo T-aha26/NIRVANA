@@ -26,6 +26,7 @@ func _ready() -> void:
 func _on_joueur_touche() -> void:
 	if _termine:
 		return
+	$SonPunch.play()
 	vies -= 1
 	_maj_vies()
 	if vies <= 0:
@@ -43,10 +44,14 @@ func _finir(reussi: bool) -> void:
 	for noeud in [$Joueur, $Projectiles]:
 		noeud.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 
+	$SonFond.stop()
+
 	if reussi:
 		effet_arrivee()
 		$SonVictoire.play()
 		await get_tree().create_timer(0.45).timeout
+	else:
+		$SonFin.play()
 
 	terminer(reussi, vies)
 
