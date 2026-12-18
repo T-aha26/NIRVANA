@@ -20,13 +20,15 @@ func _ready() -> void:
 	_creer_effets_arrivee()
 	_creer_murs()
 	_maj_vies()
-	$StartSound.play()
+	if has_node("StartSound"):
+		$StartSound.play()
 
 
 func _on_joueur_touche() -> void:
 	if _termine:
 		return
-	$SonPunch.play()
+	if has_node("SonPunch"):
+		$SonPunch.play()
 	vies -= 1
 	_maj_vies()
 	if vies <= 0:
@@ -44,14 +46,17 @@ func _finir(reussi: bool) -> void:
 	for noeud in [$Joueur, $Projectiles]:
 		noeud.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 
-	$SonFond.stop()
+	if has_node("SonFond"):
+		$SonFond.stop()
 
 	if reussi:
 		effet_arrivee()
-		$SonVictoire.play()
+		if has_node("SonVictoire"):
+			$SonVictoire.play()
 		await get_tree().create_timer(0.45).timeout
 	else:
-		$SonFin.play()
+		if has_node("SonFin"):
+			$SonFin.play()
 
 	terminer(reussi, vies)
 
@@ -89,7 +94,8 @@ func _creer_murs() -> void:
 			points.append(Iso.project(p))
 		mur.polygon = points
 		murs.add_child(mur)
-		
+
+
 func _creer_effets_arrivee():
 	var couche := CanvasLayer.new()
 	couche.layer = 10
@@ -101,7 +107,7 @@ func _creer_effets_arrivee():
 	flash_arrivee.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	couche.add_child(flash_arrivee)
 
-	
+
 func effet_arrivee():
 	# Flash blanc
 	var flash := create_tween()

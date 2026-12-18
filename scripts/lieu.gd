@@ -36,13 +36,13 @@ func _ready() -> void:
 	_sequence_arrivee()
 
 
-
 func _sequence_arrivee() -> void:
 	# Attend la fin du fondu d'ouverture avant de commencer.
 	await get_tree().process_frame
 	while Transition.occupe:
 		await get_tree().process_frame
 
+	# Dialogues de premiere arrivee dans le lieu.
 	if dialogue_arrivee != "" and not GameState.a_drapeau("vu_" + nom_lieu):
 		GameState.poser_drapeau("vu_" + nom_lieu)
 
@@ -53,12 +53,23 @@ func _sequence_arrivee() -> void:
 		else:
 			await Dialogue.jouer(dialogue_arrivee)
 
-	# Scene 3 : choix de Zana apres le purificatoire.
+	# Scene 3 : pensee de Zana apres le purificatoire.
 	if nom_lieu == "carte" and GameState.a_drapeau("scene3_a_lancer"):
 		GameState.poser_drapeau("scene3_a_lancer", false)
 		await Dialogue.jouer("zana_pensee")
 		await Dialogue.jouer("zana_choix")
 
+	# Resultat du parcours du toaka gasy au retour sur la carte.
+	if nom_lieu == "carte" and GameState.minijeux.has("course"):
+		if not GameState.a_drapeau("dialogue_toaka_affiche"):
+			GameState.poser_drapeau("dialogue_toaka_affiche")
+
+			if GameState.minijeu_reussi("course"):
+				await Dialogue.jouer("toaka_reussi")
+			else:
+				await Dialogue.jouer("toaka_echec")
+
+	# Lance automatiquement un minijeu si celui-ci n'a jamais ete tente.
 	if minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
 		lancer_minijeu()
 
@@ -143,10 +154,12 @@ func _maj_hud() -> void:
 
 func _on_objet_ajoute(_nom: String) -> void:
 	_maj_hud()
-	
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):
 		return
 	if get_tree().paused or Dialogue.actif or Transition.occupe:
 		return
+
 	add_child(preload("res://scenes/pause.tscn").instantiate())
