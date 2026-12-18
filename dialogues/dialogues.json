@@ -1,7 +1,7 @@
 
 {
   "zana_rencontre": {
-	"nom": "Narration",
+	"nom": "Mr. Nary",
 	"lignes": [
       "Entre le monde des vivants et celui des morts, certaines âmes restent sans chemin."
 	]
@@ -43,7 +43,7 @@
 	]
   },
 	"salle_fuite": {
-	"nom": "Narration",
+	"nom": "Mr. Nary",
 	"lignes": [
       "La silhouette disparaît dans l'obscurité."
 	]
@@ -55,7 +55,7 @@
 	]
   },
   "zana_choix": {
-	"nom": "Narration",
+	"nom": "Mr. Nary",
 	"lignes": [
       "Deux chemins s'offrent à lui : poursuivre sans attendre ou chercher une force supplémentaire."
 	]
