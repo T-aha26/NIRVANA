@@ -67,9 +67,9 @@ func avancer(delta: float, joueur_plat: Vector2) -> void:
 			_charge_audio_lancee = false
 		
 		
+		effet_impact()
 		impact.emit()
-		if joueur_plat.distance_to(centre_plat) <= RAYON:
-			touche.emit()
+		if joueur_plat.distance_to(centre_plat) <= RAYON: touche.emit()
 	else:
 		relever()
 
@@ -112,3 +112,30 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([bas[3], bas[2], haut[2], haut[3]]), Color(0.5, 0.5, 0.5))
 	draw_colored_polygon(PackedVector2Array([bas[2], bas[1], haut[1], haut[2]]), Color(0.4, 0.4, 0.4))
 	draw_colored_polygon(haut, Color(0.65, 0.65, 0.65))
+	
+func effet_impact() -> void:
+	var particules := CPUParticles2D.new()
+	get_tree().current_scene.add_child(particules)
+
+	var image := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+	image.fill(Color.WHITE)
+	particules.texture = ImageTexture.create_from_image(image)
+
+	particules.global_position = global_position
+	particules.z_index = 100
+	particules.amount = 35
+	particules.lifetime = 0.5
+	particules.one_shot = true
+	particules.explosiveness = 1.0
+	particules.direction = Vector2.RIGHT
+	particules.spread = 180.0
+	particules.gravity = Vector2(0, 180)
+	particules.initial_velocity_min = 60.0
+	particules.initial_velocity_max = 150.0
+	particules.scale_amount_min = 2.0
+	particules.scale_amount_max = 6.0
+	particules.color = Color(0.75, 0.65, 0.5, 0.8)
+	particules.emitting = true
+
+	await particules.finished
+	particules.queue_free()

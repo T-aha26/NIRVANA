@@ -28,7 +28,8 @@ var _vitesse_normale := 0.0
 @onready var _joueur: CharacterBody2D = $Joueur
 @onready var _lanceur := $Lanceur
 @onready var _poing := $Poing
-
+@onready var _camera: Camera2D = $Camera
+@onready var _flash: ColorRect = $HUD/Flash
 
 # Joue un son de la scene (SonPillier, SonImpact...). Rien si le noeud manque.
 func _jouer_son(nom: String) -> void:
@@ -131,18 +132,24 @@ func _boire() -> void:
 
 
 func retour() -> void:
+	$SonFond.stop()
+	$SonVictoire.stop()
+	$SonFin.stop()
+
 	GameState.minijeu_en_cours = ""
 	if vies <= 0:
 		GameState.aller_a_la_fin("defaite")
 	else:
 		GameState.aller_a_la_fin("amere" if _bonus_utilise else "survie")
 
-
 func _perdre_vie() -> void:
 	if _termine or _invincible > 0.0:
 		return
 
 	_jouer_son("SonPunch")
+	_flash_degats()
+	_secouer_camera()
+
 	_invincible = duree_invincible
 	vies -= 1
 	_maj_hud()
@@ -152,9 +159,14 @@ func _perdre_vie() -> void:
 
 
 func _finir(reussi: bool) -> void:
+	if _termine:
+		return
+
+	$SonFond.stop()
+	_jouer_son("SonVictoire" if reussi else "SonFin")
+
 	_joueur.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 	terminer(reussi, _coups)
-
 
 func _maj_hud() -> void:
 	$HUD/Infos.text = "Vies : %d    Boss : %d / %d    (L : frapper)" % [
@@ -181,3 +193,18 @@ func _arreter_son_charge() -> void:
 	var son = get_node_or_null("SonEnergyCharge")
 	if son:
 		son.stop()
+
+
+func _flash_degats() -> void:
+	var tween := create_tween()
+	tween.tween_property(_flash, "color:a", 0.35, 0.05)
+	tween.tween_property(_flash, "color:a", 0.0, 0.2)
+
+
+func _secouer_camera() -> void:
+	var origine := _camera.offset
+	var tween := create_tween()
+	tween.tween_property(_camera, "offset", origine + Vector2(9, 6), 0.04)
+	tween.tween_property(_camera, "offset", origine + Vector2(-9, -6), 0.04)
+	tween.tween_property(_camera, "offset", origine + Vector2(5, -4), 0.04)
+	tween.tween_property(_camera, "offset", origine, 0.06)
