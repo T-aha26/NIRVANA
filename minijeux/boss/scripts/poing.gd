@@ -4,6 +4,7 @@ extends Node2D
 
 signal touche
 signal termine
+signal impact
 
 enum Etat { CACHE, COMPTE, AU_SOL }
 
@@ -15,9 +16,11 @@ const RAYON := 127.5  # 255 px wide hit zone
 var etat := Etat.CACHE
 var centre_plat: Vector2
 var _temps := 0.0
+var _echelle_sprite := Vector2.ONE
 
 
 func _ready() -> void:
+	_echelle_sprite = $Sprite.scale
 	visible = false
 	$Sprite.visible = false
 
@@ -43,6 +46,11 @@ func avancer(delta: float, joueur_plat: Vector2) -> void:
 		etat = Etat.AU_SOL
 		_temps = duree_main
 		$Sprite.visible = true
+		# La main s'ecrase : elle est ecrasee puis reprend sa forme.
+		$Sprite.scale = _echelle_sprite * Vector2(1.4, 0.6)
+		$Sprite.create_tween().tween_property($Sprite, "scale", _echelle_sprite, 0.25) \
+				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		impact.emit()
 		if joueur_plat.distance_to(centre_plat) <= RAYON:
 			touche.emit()
 	else:
@@ -56,14 +64,27 @@ func relever() -> void:
 	termine.emit()
 
 
-func _draw() -> void:
+func _zone(r: float) -> PackedVector2Array:
 	var zone := PackedVector2Array()
 	for i in 48:
-		zone.append(Iso.offset(Vector2.from_angle(TAU * i / 48.0) * RAYON))
-	draw_colored_polygon(zone, Color(0.98, 0.23, 0.0, 0.35))
+		zone.append(Iso.offset(Vector2.from_angle(TAU * i / 48.0) * r))
+	return zone
+
+
+func _draw() -> void:
+	# f : 0 au debut du compte a rebours, 1 a l'impact.
+	var f := 1.0 - clampf(_temps / compte_a_rebours, 0.0, 1.0) if etat == Etat.COMPTE else 1.0
+	var alerte := 0.12 * sin(Time.get_ticks_msec() / 55.0) if f > 0.65 and etat == Etat.COMPTE else 0.0
+	draw_colored_polygon(_zone(RAYON), Color(0.98, 0.23, 0.0, 0.15 + 0.25 * f + alerte))
 	if etat == Etat.COMPTE:
+		# La zone se remplit : quand elle est pleine, la main tombe.
+		draw_colored_polygon(_zone(RAYON * f), Color(1.0, 0.1, 0.0, 0.45))
+		var contour := _zone(RAYON)
+		contour.append(contour[0])
+		draw_polyline(contour, Color(1, 1, 1, 0.5 + f * 0.4), 3.0)
+		var couleur := Color(1, 0.25, 0.2) if _temps < 0.5 else Color.WHITE
 		draw_string(ThemeDB.fallback_font, Vector2(-24, -20), "%.1f" % maxf(_temps, 0.0),
-				HORIZONTAL_ALIGNMENT_LEFT, -1, 40)
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 40, couleur)
 		return
 	if $Sprite.texture != null:
 		return

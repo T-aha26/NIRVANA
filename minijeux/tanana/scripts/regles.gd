@@ -27,7 +27,7 @@ var rayon_actuel := 700.0
 var base_actuel := 0.0
 
 var flash := 0.0
-
+var tween_barre: Tween
 
 func creer_obscurite():
 	var sh = Shader.new()
@@ -125,5 +125,44 @@ func _on_braise_arrivee(e):
 	
 func maj_barre():
 	var barre = main.get_node_or_null("HUD/BarrePV")
-	if barre:
-		barre.size.x = LARGEUR_BARRE * clamp(float(main.vies) / main.vies_depart, 0.0, 1.0)
+	if barre == null:
+		return
+
+	var ratio = clamp(
+		float(main.vies) / main.vies_depart,
+		0.0,
+		1.0
+	)
+
+	# Largeur correspondant aux PV restants.
+	var largeur = LARGEUR_BARRE * ratio
+
+	# Couleur selon les PV restants.
+	var couleur = Color("8B526F")
+
+	if ratio <= 0.25:
+		couleur = Color("E53935") # Rouge : danger
+	elif ratio <= 0.50:
+		couleur = Color("F2A71B") # Orange : attention
+
+	# Évite plusieurs animations simultanées.
+	if tween_barre and tween_barre.is_running():
+		tween_barre.kill()
+
+	# Animation fluide de la barre.
+	tween_barre = create_tween()
+	tween_barre.set_parallel(true)
+
+	tween_barre.tween_property(
+		barre,
+		"size",
+		Vector2(largeur, barre.size.y),
+		0.3
+	).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	tween_barre.tween_property(
+		barre,
+		"color",
+		couleur,
+		0.3
+	)

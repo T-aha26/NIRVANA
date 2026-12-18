@@ -8,6 +8,10 @@ extends Minijeu
 @export var duree_invincible := 1.2
 @export var portee_attaque := 190.0
 
+@export_group("Bonus")
+@export var duree_bonus := 10.0
+@export var degats_bonus := 3
+
 @export_group("Salves")
 @export var salves_min := 2
 @export var salves_max := 3
@@ -17,18 +21,30 @@ var _coups := 0
 var _invincible := 0.0
 var _salves := 0
 var _attente := 1.0
+var _bonus_utilise := false
+var _bonus_reste := 0.0
+var _vitesse_normale := 0.0
 
 @onready var _joueur: CharacterBody2D = $Joueur
 @onready var _lanceur := $Lanceur
 @onready var _poing := $Poing
 
 
+# Joue un son de la scene (SonPillier, SonImpact...). Rien si le noeud manque.
+func _jouer_son(nom: String) -> void:
+	var son := get_node_or_null(nom) as AudioStreamPlayer
+	if son:
+		son.play()
+
+
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	_creer_touche_attaque()
+	_vitesse_normale = _joueur.vitesse
 	_joueur.position = Iso.project(Vector2(360, 600))
 	_lanceur.touche.connect(_perdre_vie)
 	_poing.touche.connect(_perdre_vie)
+	_poing.impact.connect(_jouer_son.bind("SonImpact"))
 	_poing.termine.connect(_preparer_salves)
 	_preparer_salves()
 	_maj_hud()
@@ -38,6 +54,14 @@ func _physics_process(delta: float) -> void:
 	if _termine or Transition.occupe or Dialogue.actif:
 		return
 	var joueur_plat := _vers_plat(_joueur.position)
+	if Input.is_physical_key_pressed(KEY_P):
+		_boire()
+	if _bonus_reste > 0.0:
+		_bonus_reste -= delta
+		if _bonus_reste <= 0.0:
+			_joueur.vitesse = _vitesse_normale
+			_joueur.modulate = Color.WHITE
+			_maj_hud()
 	_invincible = maxf(0.0, _invincible - delta)
 	_joueur.visible = _invincible <= 0.0 or int(_invincible * 12.0) % 2 == 0
 	_lanceur.avancer(delta, joueur_plat)
@@ -82,11 +106,29 @@ func _attaquer(joueur_plat: Vector2) -> void:
 		return
 	if joueur_plat.distance_to(_poing.centre_plat) > portee_attaque:
 		return
-	_coups += 1
+	_coups += degats_bonus if _bonus_reste > 0.0 else 1
 	_maj_hud()
 	_poing.relever()
 	if _coups >= coups_pour_gagner:
 		_finir(true)
+
+
+func _boire() -> void:
+	if _bonus_utilise or not GameState.minijeu_reussi("course"):
+		return
+	_bonus_utilise = true
+	_bonus_reste = duree_bonus
+	_joueur.vitesse = _vitesse_normale * 1.5
+	_joueur.modulate = Color(1.0, 0.85, 0.3)
+	_maj_hud()
+
+
+func retour() -> void:
+	GameState.minijeu_en_cours = ""
+	if vies <= 0:
+		GameState.aller_a_la_fin("defaite")
+	else:
+		GameState.aller_a_la_fin("amere" if _bonus_utilise else "survie")
 
 
 func _perdre_vie() -> void:
@@ -106,7 +148,9 @@ func _finir(reussi: bool) -> void:
 
 func _maj_hud() -> void:
 	$HUD/Infos.text = "Vies : %d    Boss : %d / %d    (L : frapper)" % [
-			vies, coups_pour_gagner - _coups, coups_pour_gagner]
+			vies, maxi(0, coups_pour_gagner - _coups), coups_pour_gagner]
+	if not _bonus_utilise and GameState.minijeu_reussi("course"):
+		$HUD/Infos.text += "    (P : utiliser le bonus)"
 
 
 # Screen position back to flat position (inverse of Iso.project).

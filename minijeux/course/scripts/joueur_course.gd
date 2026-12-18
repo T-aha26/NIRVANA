@@ -7,14 +7,26 @@ signal touche
 @export var vitesse := 190.0
 @export var duree_invincible := 1.2
 
-var _invincible := 0.0
+@export var acceleration := 900.0
+@export var deceleration := 1100.0
 
+var _invincible := 0.0
+var tween_degats: Tween
+var couleur_originale: Color
+var tween_secousse: Tween
+var offset_camera: Vector2
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	couleur_originale = modulate
 	position = Iso.project(position)
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	offset_camera = $Camera.offset
+
+	# Fluidite de la camera
+	$Camera.position_smoothing_enabled = true
+	$Camera.position_smoothing_speed = 6.0
 
 
 func _physics_process(delta: float) -> void:
@@ -22,17 +34,43 @@ func _physics_process(delta: float) -> void:
 		return
 	var saisie := Input.get_vector("gauche", "droite", "haut", "bas")
 	var direction := Vector2(saisie.x, saisie.y * 0.5).normalized()
-	velocity = direction * vitesse * saisie.length()
+	var vitesse_cible = direction * vitesse * saisie.length()
+
+	if saisie.length() > 0.0:
+		velocity = velocity.move_toward(
+		vitesse_cible,
+		acceleration * delta
+	)
+	else:
+		velocity = velocity.move_toward(
+		Vector2.ZERO,
+		deceleration * delta
+	)
+
 	move_and_slide()
+
+	if velocity.length() > 10.0:
+		if not $"../SonPas".playing: $"../SonPas".play()
+	elif $"../SonPas".playing:
+		$"../SonPas".stop()
+
 	_invincible = maxf(0.0, _invincible - delta)
 	# Blink while invincible
 	visible = _invincible <= 0.0 or int(_invincible * 12.0) % 2 == 0
+
+
+# Joueur desactive (fin de course) : on coupe le bruit de pas.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED and not Engine.is_editor_hint() and has_node("../SonPas"):
+		$"../SonPas".stop()
 
 
 func toucher() -> void:
 	if _invincible > 0.0:
 		return
 	_invincible = duree_invincible
+	effet_degats()
+	effet_secousse()
 	touche.emit()
 
 
@@ -41,3 +79,26 @@ func _draw() -> void:
 		return
 	draw_rect(Rect2(-9, -30, 18, 30), Color("76B729"))
 	draw_circle(Vector2(0, -36), 11.0, Color("76B729"))
+	
+func effet_degats() -> void:
+	if tween_degats and tween_degats.is_running():
+		tween_degats.kill()
+
+	modulate = Color(0.806, 0.0, 0.107, 1.0)
+
+	tween_degats = create_tween()
+	tween_degats.tween_property(
+		self,
+		"modulate",
+		couleur_originale,
+		0.35
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func effet_secousse() -> void:
+	if tween_secousse and tween_secousse.is_running(): tween_secousse.kill()
+	$Camera.offset = offset_camera
+	tween_secousse = create_tween()
+	tween_secousse.tween_property($Camera, "offset", offset_camera + Vector2(6, -4), 0.04)
+	tween_secousse.tween_property($Camera, "offset", offset_camera + Vector2(-5, 3), 0.04)
+	tween_secousse.tween_property($Camera, "offset", offset_camera + Vector2(3, -2), 0.04)
+	tween_secousse.tween_property($Camera, "offset", offset_camera, 0.08)

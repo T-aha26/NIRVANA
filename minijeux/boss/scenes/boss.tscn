@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/arene.tscn" id="arene"]
 [ext_resource type="Script" uid="uid://drvnf6yn1aksv" path="res://minijeux/boss/scripts/boss.gd" id="boss"]
-[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="joueur"]
+[ext_resource type="PackedScene" uid="uid://3kctj2cwtcql" path="res://scenes/joueur.tscn" id="joueur"]
 [ext_resource type="Script" uid="uid://cupdmsla08hv1" path="res://minijeux/boss/scripts/lanceur.gd" id="lanceur"]
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/poing.tscn" id="poing"]
 
@@ -38,3 +38,7 @@ offset_top = 16.0
 offset_right = 824.0
 offset_bottom = 56.0
 theme_override_font_sizes/font_size = 28
+
+[node name="SonPillier" type="AudioStreamPlayer" parent="."]
+
+[node name="SonImpact" type="AudioStreamPlayer" parent="."]

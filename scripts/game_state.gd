@@ -12,6 +12,7 @@ var drapeaux: Dictionary = {}
 var inventaire: Array[String] = []
 ## Resultats des minijeux : nom -> { "reussi": bool, "score": int }
 var minijeux: Dictionary = {}
+var fin := "defaite"
 
 ## Repere (Marker2D) ou le joueur apparait dans la prochaine scene.
 var point_arrivee := ""
@@ -50,6 +51,10 @@ func a_objet(nom: String) -> bool:
 
 
 # --- Minijeux ---------------------------------------------------------------
+
+func aller_a_la_fin(type: String) -> void:
+	fin = type
+	Transition.aller_vers("res://scenes/fin.tscn")
 
 ## Appelee par un minijeu a sa fin. Pose aussi le drapeau
 ## "minijeu_<nom>_reussi" quand le defi est reussi.
