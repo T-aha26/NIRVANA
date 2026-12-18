@@ -9,7 +9,6 @@ func _sequence_arrivee() -> void:
 	if GameState.minijeu_reussi(minijeu_nom):
 		if GameState.a_drapeau("mechant_parti"):
 			$PnjRado.queue_free()
-			$Borne.queue_free()
 		else:
 			await _cinematique()
 	elif not GameState.a_drapeau("vu_" + nom_lieu):

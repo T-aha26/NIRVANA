@@ -23,6 +23,7 @@ var _plaque: TextureRect
 var _label_nom: Label
 var _label_texte: Label
 var _tween: Tween
+var _portrait: TextureRect
 
 
 func _ready() -> void:
@@ -53,6 +54,7 @@ func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 	_index = 0
 	_label_nom.text = nom
 	_plaque.visible = nom != ""
+	_actualiser_portrait(nom)
 	_panneau.visible = true
 	_afficher_ligne()
 	await dialogue_fini
@@ -62,8 +64,9 @@ func _afficher_ligne() -> void:
 	# Une replique est un texte, ou ["Nom", "texte"] pour changer de personnage.
 	var ligne = _lignes[_index]
 	if ligne is Array:
-		_label_nom.text = ligne[0]
+		_label_nom.text = str(ligne[0])
 		_label_nom.visible = true
+		_actualiser_portrait(str(ligne[0]))
 		ligne = ligne[1]
 	var texte := str(ligne)
 	_label_texte.text = texte
@@ -112,6 +115,23 @@ func _charger() -> void:
 	else:
 		push_error("dialogues.json est invalide : verifiez les virgules et les guillemets.")
 
+func _actualiser_portrait(nom: String) -> void:
+	var personnage := nom.strip_edges().to_upper()
+
+	match personnage:
+		"ZANA":
+			_portrait.texture = preload("res://assets/portraits/zana.png")
+
+		"AVELO":
+			_portrait.texture = preload("res://assets/portraits/avelo.png")
+
+		"KINAOLY":
+			_portrait.texture = preload("res://assets/portraits/kinaoly.png")
+
+		_:
+			_portrait.texture = null
+
+	_portrait.visible = _portrait.texture != null
 
 func _construire() -> void:
 	# Root: invisible control covering the whole screen
@@ -126,7 +146,23 @@ func _construire() -> void:
 	cadre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cadre.position = Vector2(0, 0)
 	_panneau.add_child(cadre)
+	
+	# Grand portrait derrière la boite de dialogue
+	_portrait = TextureRect.new()
+	_portrait.position = Vector2(915, 160)
+	_portrait.size = Vector2(330, 530)
 
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait.visible = false
+
+	# Derrière le cadre de dialogue
+	_portrait.z_index = -1
+
+	_panneau.add_child(_portrait)
+	   
 	# Text zone inside the box
 	_label_texte = Label.new()
 	_label_texte.position = Vector2(140, 552)
