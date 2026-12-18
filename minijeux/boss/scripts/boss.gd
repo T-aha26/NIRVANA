@@ -46,6 +46,8 @@ func _ready() -> void:
 	_poing.touche.connect(_perdre_vie)
 	_poing.impact.connect(_jouer_son.bind("SonImpact"))
 	_poing.termine.connect(_preparer_salves)
+	_poing.impact.connect(_arreter_son_charge)
+	_poing.termine.connect(_preparer_salves)
 	_preparer_salves()
 	_maj_hud()
 
@@ -88,6 +90,7 @@ func _enchainer(delta: float, joueur_plat: Vector2) -> void:
 			_attente = intervalle
 	elif _lanceur.est_vide():
 		_poing.frapper(joueur_plat)
+		_jouer_son("SonEnergyCharge")
 		if _phase_2():
 			_lanceur.projectile_seul()
 
@@ -106,9 +109,13 @@ func _attaquer(joueur_plat: Vector2) -> void:
 		return
 	if joueur_plat.distance_to(_poing.centre_plat) > portee_attaque:
 		return
+
+	_jouer_son("SonAttaque")
+
 	_coups += degats_bonus if _bonus_reste > 0.0 else 1
 	_maj_hud()
 	_poing.relever()
+
 	if _coups >= coups_pour_gagner:
 		_finir(true)
 
@@ -134,9 +141,12 @@ func retour() -> void:
 func _perdre_vie() -> void:
 	if _termine or _invincible > 0.0:
 		return
+
+	_jouer_son("SonPunch")
 	_invincible = duree_invincible
 	vies -= 1
 	_maj_hud()
+
 	if vies <= 0:
 		_finir(false)
 
@@ -166,3 +176,8 @@ func _creer_touche_attaque() -> void:
 	var touche := InputEventKey.new()
 	touche.physical_keycode = KEY_L
 	InputMap.action_add_event("attaquer", touche)
+	
+func _arreter_son_charge() -> void:
+	var son = get_node_or_null("SonEnergyCharge")
+	if son:
+		son.stop()

@@ -17,13 +17,14 @@ var etat := Etat.CACHE
 var centre_plat: Vector2
 var _temps := 0.0
 var _echelle_sprite := Vector2.ONE
-
+var _son_charge: AudioStreamPlayer
+var _charge_audio_lancee := false
 
 func _ready() -> void:
 	_echelle_sprite = $Sprite.scale
 	visible = false
 	$Sprite.visible = false
-
+	_son_charge = get_node_or_null("../SonEnergyCharge") as AudioStreamPlayer
 
 ## Aims at a flat position. The zone does not move afterwards.
 func frapper(cible: Vector2) -> void:
@@ -32,6 +33,11 @@ func frapper(cible: Vector2) -> void:
 	etat = Etat.COMPTE
 	_temps = compte_a_rebours
 	visible = true
+	if _son_charge:
+		_son_charge.volume_db = -20.0
+		_son_charge.play()
+		_charge_audio_lancee = true
+
 	queue_redraw()
 
 
@@ -39,6 +45,12 @@ func avancer(delta: float, joueur_plat: Vector2) -> void:
 	if etat == Etat.CACHE:
 		return
 	_temps -= delta
+	
+	if etat == Etat.COMPTE and _son_charge:
+		var progression = 1.0 - clampf(_temps / compte_a_rebours, 0.0, 1.0)
+
+		_son_charge.volume_db = lerpf(-20.0, 0.0, progression)
+	
 	queue_redraw()
 	if _temps > 0.0:
 		return
@@ -50,6 +62,11 @@ func avancer(delta: float, joueur_plat: Vector2) -> void:
 		$Sprite.scale = _echelle_sprite * Vector2(1.4, 0.6)
 		$Sprite.create_tween().tween_property($Sprite, "scale", _echelle_sprite, 0.25) \
 				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if _son_charge:
+			_son_charge.stop()
+			_charge_audio_lancee = false
+		
+		
 		impact.emit()
 		if joueur_plat.distance_to(centre_plat) <= RAYON:
 			touche.emit()

@@ -2,6 +2,9 @@
 
 [ext_resource type="AudioStream" uid="uid://178wrceh742g" path="res://sons/DEBRIS_ROCKLRG2.WAV" id="6_iwh0i"]
 [ext_resource type="AudioStream" uid="uid://itol3bnf0k2l" path="res://sons/STONEBIGFIGGROUNDEXP1.WAV" id="7_nitii"]
+[ext_resource type="AudioStream" uid="uid://2dva6y5iwmuv" path="res://sons/universfield-punch-04-383965.mp3" id="8_jgc0f"]
+[ext_resource type="AudioStream" uid="uid://iacad3uu7oq5" path="res://sons/freesound_community-strong-hit-36455.mp3" id="9_noe3o"]
+[ext_resource type="AudioStream" uid="uid://dhqqmhgb7lxta" path="res://sons/yodguard-energy-charge-2-482499 (mp3cut.net).mp3" id="10_noe3o"]
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/arene.tscn" id="arene"]
 [ext_resource type="Script" uid="uid://drvnf6yn1aksv" path="res://minijeux/boss/scripts/boss.gd" id="boss"]
 [ext_resource type="PackedScene" uid="uid://dx7buvc6x665t" path="res://scenes/joueur.tscn" id="joueur"]
@@ -43,6 +46,17 @@ theme_override_font_sizes/font_size = 28
 
 [node name="SonPillier" type="AudioStreamPlayer" parent="." unique_id=289326968]
 stream = ExtResource("6_iwh0i")
+volume_db = -4.0
 
 [node name="SonImpact" type="AudioStreamPlayer" parent="." unique_id=1473404164]
 stream = ExtResource("7_nitii")
+volume_db = -4.0
+
+[node name="SonPunch" type="AudioStreamPlayer" parent="." unique_id=829894139]
+stream = ExtResource("8_jgc0f")
+
+[node name="SonAttaque" type="AudioStreamPlayer" parent="." unique_id=5789628]
+stream = ExtResource("9_noe3o")
+
+[node name="SonEnergyCharge" type="AudioStreamPlayer" parent="." unique_id=493973375]
+stream = ExtResource("10_noe3o")
