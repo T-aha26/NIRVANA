@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://8661hgww76sl"]
 
-[ext_resource type="Script" path="res://minijeux/course/scripts/sol.gd" id="1"]
+[ext_resource type="Script" uid="uid://cs141ohh087rq" path="res://minijeux/course/scripts/sol.gd" id="1"]
 
-[node name="Sol" type="Node2D"]
+[node name="Sol" type="Node2D" unique_id=163293147]
 script = ExtResource("1")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=465368771]
