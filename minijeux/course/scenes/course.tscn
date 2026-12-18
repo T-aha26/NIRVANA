@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://178wrceh742g" path="res://sons/DEBRIS_ROCKLRG2.WAV" id="11_8sy60"]
 [ext_resource type="AudioStream" uid="uid://itol3bnf0k2l" path="res://sons/STONEBIGFIGGROUNDEXP1.WAV" id="12_i5jqo"]
 [ext_resource type="AudioStream" uid="uid://c25lgbjfkeajk" path="res://sons/02. Forbidden Arts.mp3" id="13_jhb5f"]
+[ext_resource type="AudioStream" uid="uid://kygbqfba1ihj" path="res://sons/universfield-marimba-game-over-250960.mp3" id="14_8sy60"]
 [ext_resource type="AudioStream" uid="uid://2dva6y5iwmuv" path="res://sons/universfield-punch-04-383965.mp3" id="15_i5jqo"]
 [ext_resource type="PackedScene" path="res://minijeux/course/scenes/arrivee.tscn" id="arrivee"]
 [ext_resource type="Script" uid="uid://holx6yqbhg1o" path="res://minijeux/course/scripts/course.gd" id="course"]
@@ -262,6 +263,9 @@ volume_db = -19.043
 stream = ExtResource("10_dgs8o")
 volume_db = -1.94
 parameters/looping = true
+
+[node name="SonFin" type="AudioStreamPlayer" parent="." unique_id=1159942627]
+stream = ExtResource("14_8sy60")
 
 [node name="SonPillier" type="AudioStreamPlayer" parent="." unique_id=298154192]
 stream = ExtResource("11_8sy60")
