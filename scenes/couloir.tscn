@@ -41,7 +41,7 @@ libelle = "Porte"
 taille = Vector2(100, 10)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1484862892]
-position = Vector2(280, 252)
+position = Vector2(260, 243)
 
 [node name="SolArt" type="Sprite2D" parent="." unique_id=1649232763]
 position = Vector2(157, 374)
