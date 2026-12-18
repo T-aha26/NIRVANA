@@ -1,8 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://27qydeaf3wkj"]
 
-[ext_resource type="Script" path="res://minijeux/boss/scripts/projectile_boss.gd" id="1"]
+[ext_resource type="Script" uid="uid://cw4suuip3xjha" path="res://minijeux/boss/scripts/projectile_boss.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cca8uxa1vut68" path="res://assets/Couloir/main.png" id="2_wevse"]
 
-[node name="Projectile" type="Node2D"]
+[node name="Projectile" type="Node2D" unique_id=1322217944]
 script = ExtResource("1")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=574418751]
+position = Vector2(-180.12527, -138.25)
+scale = Vector2(0.38418707, 0.38418707)
+texture = ExtResource("2_wevse")

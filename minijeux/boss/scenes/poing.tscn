@@ -1,8 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ledfo5krc5jj"]
 
-[ext_resource type="Script" path="res://minijeux/boss/scripts/poing.gd" id="1"]
+[ext_resource type="Script" uid="uid://cv3udgksyn2kt" path="res://minijeux/boss/scripts/poing.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cs08fajihhfwn" path="res://assets/kinaoly/958282626_1038736058619781_7113547301588091009_n.png" id="2_m0ne8"]
 
-[node name="Poing" type="Node2D"]
+[node name="Poing" type="Node2D" unique_id=1105506463]
 script = ExtResource("1")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=110883205]
+position = Vector2(8, -54)
+scale = Vector2(0.18437502, 0.18437502)
+texture = ExtResource("2_m0ne8")

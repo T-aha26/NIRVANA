@@ -14,7 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://dtuqajuhh55xv" path="res://assets/kinaoly/kinaoly_walk_front_left_1.png" id="11_7qw6q"]
 [ext_resource type="Texture2D" uid="uid://cot654pmwjnxf" path="res://assets/kinaoly/kinaoly_walk_front_left_2.png" id="12_11xwf"]
 [ext_resource type="Texture2D" uid="uid://bwhjeqe5j1gtn" path="res://assets/kinaoly/kinaoly_walk_front_left_3.png" id="13_1hipv"]
-[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="15_aydf4"]
+[ext_resource type="PackedScene" uid="uid://brlpopbiuyw53" path="res://scenes/son_fond.tscn" id="15_aydf4"]
+[ext_resource type="Shader" uid="uid://cmtniqh4hsuga" path="res://scenes/fond_brume.gdshader" id="16_11x27"]
+[ext_resource type="Texture2D" uid="uid://c4xareyg2kme5" path="res://assets/Couloir/porte.png" id="17_pnj8l"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8u7uy"]
 animations = [{
@@ -81,6 +83,30 @@ loop_mode = 1
 mix_rate = 48000
 stereo = true
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aj7vq"]
+shader = ExtResource("16_11x27")
+shader_parameter/couleur_fond = Color(0, 0, 0, 1)
+shader_parameter/couleur_ruban = Color(0.21950102, 0.21950102, 0.21950093, 1)
+shader_parameter/vitesse = 0.026
+shader_parameter/echelle = 4.0
+shader_parameter/nb_rubans = 10.0
+shader_parameter/intensite = 0.2
+shader_parameter/taille_pixel = 3.0
+shader_parameter/niveaux = 3.0
+shader_parameter/fps = 10.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pnj8l"]
+shader = ExtResource("16_11x27")
+shader_parameter/couleur_fond = Color(0, 0, 0, 1)
+shader_parameter/couleur_ruban = Color(0.21950102, 0.21950102, 0.21950093, 1)
+shader_parameter/vitesse = 0.026
+shader_parameter/echelle = 4.0
+shader_parameter/nb_rubans = 10.0
+shader_parameter/intensite = 0.2
+shader_parameter/taille_pixel = 3.0
+shader_parameter/niveaux = 3.0
+shader_parameter/fps = 10.0
+
 [node name="Purificatoire" type="Node2D" unique_id=1976847900]
 script = ExtResource("1_1yl7t")
 nom_lieu = "Toka gasy"
@@ -141,3 +167,38 @@ position = Vector2(472, 368)
 stream = SubResource("AudioStreamWAV_p57ug")
 volume_db = -12.085
 autoplay = true
+
+[node name="Fond" type="CanvasLayer" parent="." unique_id=1816477954]
+layer = -10
+
+[node name="Brume" type="ColorRect" parent="Fond" unique_id=849129710]
+material = SubResource("ShaderMaterial_aj7vq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Brume2" type="ColorRect" parent="Fond" unique_id=73130993]
+material = SubResource("ShaderMaterial_pnj8l")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 7.0
+offset_right = 2.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Porte2" type="Sprite2D" parent="." unique_id=2126975729]
+position = Vector2(748, 150.99997)
+scale = Vector2(1.3235294, 1.3235294)
+texture = ExtResource("17_pnj8l")
+
+[node name="Fond2" type="CanvasLayer" parent="." unique_id=1346424272]
+layer = -10

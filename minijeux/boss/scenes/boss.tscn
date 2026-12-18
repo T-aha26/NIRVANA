@@ -8,11 +8,19 @@
 [ext_resource type="AudioStream" uid="uid://bk2666ovp2dxs" path="res://sons/atlasaudio-action-635567.mp3" id="11_csc1a"]
 [ext_resource type="AudioStream" uid="uid://dilhlu038yyyv" path="res://sons/universfield-level-up-08-402152.mp3" id="12_ff4t2"]
 [ext_resource type="AudioStream" uid="uid://hplvydwyxx8x" path="res://sons/eiklo-one-last-defeat-303896.mp3" id="13_ff4t2"]
+[ext_resource type="Texture2D" uid="uid://cu253ndal0jdw" path="res://assets/carte/sol.png" id="14_hj2mx"]
+[ext_resource type="Texture2D" uid="uid://c57sotud1ent7" path="res://assets/purification/deco/pilier2.png" id="14_jbbex"]
+[ext_resource type="Texture2D" uid="uid://so1duwfi6pu6" path="res://assets/purification/murs/mur_gauche.png" id="15_fktc7"]
+[ext_resource type="Texture2D" uid="uid://4cgrdrg8k6h8" path="res://assets/Couloir/statue_niche_2.png" id="15_xrkby"]
+[ext_resource type="Texture2D" uid="uid://b0ffnc73l7jno" path="res://assets/purification/murs/mur_droite.png" id="16_xrkby"]
+[ext_resource type="Texture2D" uid="uid://cjl4v8qs4ue1k" path="res://assets/Couloir/statue_niche_1.png" id="17_1sqkg"]
+[ext_resource type="Texture2D" uid="uid://dpenftvu3e777" path="res://assets/purification/deco/banneer.png" id="17_e7ruf"]
+[ext_resource type="Texture2D" uid="uid://c4xareyg2kme5" path="res://assets/Couloir/porte.png" id="19_e7ruf"]
 [ext_resource type="PackedScene" path="res://minijeux/boss/scenes/arene.tscn" id="arene"]
 [ext_resource type="Script" uid="uid://drvnf6yn1aksv" path="res://minijeux/boss/scripts/boss.gd" id="boss"]
 [ext_resource type="PackedScene" uid="uid://dx7buvc6x665t" path="res://scenes/joueur.tscn" id="joueur"]
 [ext_resource type="Script" uid="uid://cupdmsla08hv1" path="res://minijeux/boss/scripts/lanceur.gd" id="lanceur"]
-[ext_resource type="PackedScene" path="res://minijeux/boss/scenes/poing.tscn" id="poing"]
+[ext_resource type="PackedScene" uid="uid://ledfo5krc5jj" path="res://minijeux/boss/scenes/poing.tscn" id="poing"]
 
 [node name="Boss" type="Node2D" unique_id=218200414]
 y_sort_enabled = true
@@ -22,6 +30,7 @@ nom_minijeu = "boss"
 [node name="Arene" parent="." unique_id=376506412 instance=ExtResource("arene")]
 
 [node name="Poing" parent="." unique_id=396412768 instance=ExtResource("poing")]
+z_index = 3
 scale = Vector2(2, 2)
 
 [node name="Lanceur" type="Node2D" parent="." unique_id=1560413985]
@@ -80,3 +89,83 @@ stream = ExtResource("12_ff4t2")
 
 [node name="SonFin" type="AudioStreamPlayer" parent="." unique_id=2077034142]
 stream = ExtResource("13_ff4t2")
+
+[node name="Pilier2" type="Sprite2D" parent="." unique_id=830257156]
+visible = false
+z_index = 2
+position = Vector2(898, 238)
+scale = Vector2(1.3336041, 1.2077025)
+texture = ExtResource("14_jbbex")
+
+[node name="statut" type="Sprite2D" parent="." unique_id=2101201694]
+position = Vector2(232.99998, 133)
+scale = Vector2(0.6150568, 0.61505675)
+texture = ExtResource("15_xrkby")
+
+[node name="MurGauche" type="Sprite2D" parent="." unique_id=1008590875]
+position = Vector2(153, 170)
+scale = Vector2(1.1179941, 1.1179943)
+texture = ExtResource("15_fktc7")
+
+[node name="MurGauche6" type="Sprite2D" parent="." unique_id=1193386717]
+position = Vector2(392, 61)
+scale = Vector2(0.68160903, 0.68160903)
+skew = -0.012217305
+texture = ExtResource("17_1sqkg")
+
+[node name="MurGauche4" type="Sprite2D" parent="." unique_id=1669599534]
+position = Vector2(233.00003, 128.99997)
+scale = Vector2(1.2499107, 1.2499113)
+texture = ExtResource("15_fktc7")
+
+[node name="MurGauche5" type="Sprite2D" parent="." unique_id=1580226743]
+position = Vector2(329, 92)
+scale = Vector2(1.2091131, 1.2091141)
+texture = ExtResource("15_fktc7")
+
+[node name="MurGauche3" type="Sprite2D" parent="." unique_id=334977826]
+position = Vector2(73.00006, 201)
+scale = Vector2(1.2499107, 1.2499113)
+texture = ExtResource("15_fktc7")
+
+[node name="MurDroite" type="Sprite2D" parent="." unique_id=1235461246]
+position = Vector2(510.00003, 44)
+scale = Vector2(1.0938226, 1.0938226)
+texture = ExtResource("16_xrkby")
+
+[node name="MurDroite2" type="Sprite2D" parent="." unique_id=572542582]
+position = Vector2(577, 61)
+scale = Vector2(1.1964478, 1.1964478)
+texture = ExtResource("16_xrkby")
+
+[node name="MurDroite3" type="Sprite2D" parent="." unique_id=847843361]
+position = Vector2(750.99994, 150)
+scale = Vector2(1.4314874, 1.4314874)
+texture = ExtResource("16_xrkby")
+
+[node name="MurDroite4" type="Sprite2D" parent="." unique_id=1889878673]
+position = Vector2(839.99994, 191)
+scale = Vector2(1.6495812, 1.6495814)
+texture = ExtResource("16_xrkby")
+
+[node name="MurGauche2" type="Sprite2D" parent="." unique_id=218548325]
+position = Vector2(421.8332, 41.652546)
+scale = Vector2(1.1631912, 1.1631912)
+texture = ExtResource("15_fktc7")
+
+[node name="Porte2" type="Sprite2D" parent="." unique_id=1382230472]
+position = Vector2(654, 106)
+scale = Vector2(0.9094128, 0.9094128)
+texture = ExtResource("19_e7ruf")
+
+[node name="Banneer" type="Sprite2D" parent="." unique_id=1599050584]
+position = Vector2(751, 116)
+scale = Vector2(0.64219165, 0.64625525)
+texture = ExtResource("17_e7ruf")
+
+[node name="SolArt" type="Sprite2D" parent="." unique_id=587807619]
+modulate = Color(0.69803923, 0.69803923, 0.69803923, 1)
+z_index = -2
+position = Vector2(465.99997, 290)
+scale = Vector2(0.6150568, 0.61505675)
+texture = ExtResource("14_hj2mx")
