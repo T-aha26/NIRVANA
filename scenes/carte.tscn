@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://u6ln10176iei" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="son_fond"]
 
 [node name="Carte" type="Node2D" unique_id=1586192316]
 script = ExtResource("1")
@@ -32,7 +33,7 @@ taille = Vector2(100, 10)
 
 [node name="boss" parent="." unique_id=1448576191 instance=ExtResource("3")]
 position = Vector2(480, 0)
-destination = "res://scenes/boss.tscn"
+destination = "res://minijeux/boss/scenes/boss.tscn"
 libelle = "Boss"
 minijeu_nom = "boss"
 taille = Vector2(250, 10)
@@ -58,3 +59,5 @@ position = Vector2(480, 1200)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=587569822]
 position = Vector2(376, 416)
 zoom = Vector2(0.9, 0.9)
+
+[node name="SonFond" parent="." instance=ExtResource("son_fond")]

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="son_fond"]
 
 [node name="Purificatoire" type="Node2D" unique_id=1976847900]
 script = ExtResource("1")
@@ -51,3 +52,8 @@ position = Vector2(480, 780)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=65189942]
 position = Vector2(472, 368)
+
+[node name="SonFond" parent="." instance=ExtResource("son_fond")]
+
+[node name="SonEau" type="AudioStreamPlayer" parent="."]
+autoplay = true

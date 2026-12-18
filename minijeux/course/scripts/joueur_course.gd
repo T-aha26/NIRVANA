@@ -59,6 +59,12 @@ func _physics_process(delta: float) -> void:
 	visible = _invincible <= 0.0 or int(_invincible * 12.0) % 2 == 0
 
 
+# Joueur desactive (fin de course) : on coupe le bruit de pas.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED and not Engine.is_editor_hint() and has_node("../SonPas"):
+		$"../SonPas".stop()
+
+
 func toucher() -> void:
 	if _invincible > 0.0:
 		return

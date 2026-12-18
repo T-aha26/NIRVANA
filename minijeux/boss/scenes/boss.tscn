@@ -38,3 +38,7 @@ offset_top = 16.0
 offset_right = 824.0
 offset_bottom = 56.0
 theme_override_font_sizes/font_size = 28
+
+[node name="SonPillier" type="AudioStreamPlayer" parent="."]
+
+[node name="SonImpact" type="AudioStreamPlayer" parent="."]

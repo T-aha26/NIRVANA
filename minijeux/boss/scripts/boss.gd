@@ -30,6 +30,13 @@ var _vitesse_normale := 0.0
 @onready var _poing := $Poing
 
 
+# Joue un son de la scene (SonPillier, SonImpact...). Rien si le noeud manque.
+func _jouer_son(nom: String) -> void:
+	var son := get_node_or_null(nom) as AudioStreamPlayer
+	if son:
+		son.play()
+
+
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	_creer_touche_attaque()
@@ -37,6 +44,7 @@ func _ready() -> void:
 	_joueur.position = Iso.project(Vector2(360, 600))
 	_lanceur.touche.connect(_perdre_vie)
 	_poing.touche.connect(_perdre_vie)
+	_poing.impact.connect(_jouer_son.bind("SonImpact"))
 	_poing.termine.connect(_preparer_salves)
 	_preparer_salves()
 	_maj_hud()

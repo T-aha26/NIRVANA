@@ -10,6 +10,7 @@ var _taille: Vector2
 var _vitesse := 400.0
 var _attente := 0.6
 var _voie: Polygon2D
+var _parti := false
 
 
 ## Call this right after adding the projectile. Positions are flat.
@@ -40,13 +41,23 @@ func avancer(delta: float, joueur_plat: Vector2) -> void:
 		return
 	if is_instance_valid(_voie):
 		_voie.queue_free()
+	if not _parti:
+		_parti = true
+		_son("SonPillier")
 	modulate.a = 1.0
 	_plat = _plat.move_toward(_fin, _vitesse * delta)
 	position = Iso.project(_plat)
 	if Rect2(_plat - _taille / 2.0, _taille).grow(18.0).has_point(joueur_plat):
 		touche.emit()
 	if _plat == _fin:
+		_son("SonImpact")
 		queue_free()
+
+
+func _son(nom: String) -> void:
+	var son := get_tree().current_scene.get_node_or_null(nom) as AudioStreamPlayer
+	if son:
+		son.play()
 
 
 func _draw() -> void:

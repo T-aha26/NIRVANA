@@ -238,8 +238,6 @@ projectiles = Array[NodePath]([NodePath("../../Projectiles/P8a"), NodePath("../.
 
 [node name="Joueur" parent="." unique_id=38729262 instance=ExtResource("joueur_course")]
 position = Vector2(337.5, 3395.3)
-acceleration = null
-deceleration = null
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1969689882]
 
@@ -259,6 +257,7 @@ stream = ExtResource("9_dgs8o")
 
 [node name="SonPas" type="AudioStreamPlayer" parent="." unique_id=1582396466]
 stream = ExtResource("10_dgs8o")
+parameters/looping = true
 
 [node name="SonPillier" type="AudioStreamPlayer" parent="." unique_id=298154192]
 stream = ExtResource("11_8sy60")
