@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bokkq5p1q80eh" path="res://assets/Couloir/sol_dalles.png" id="4_4ijn8"]
 [ext_resource type="Texture2D" uid="uid://emfqrj5pb6qm" path="res://assets/Couloir/mur_complet.png" id="5_162bq"]
 [ext_resource type="Texture2D" uid="uid://c0lp3wmv3o4px" path="res://assets/Couloir/porte_avec_cadre.png" id="6_oa6fm"]
-[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="son_fond"]
 [ext_resource type="Shader" uid="uid://cmtniqh4hsuga" path="res://scenes/fond_brume.gdshader" id="7_162bq"]
+[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="son_fond"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8u7uy"]
 shader = ExtResource("7_162bq")
@@ -23,11 +23,8 @@ shader_parameter/fps = 10.0
 
 [node name="Couloir" type="Node2D" unique_id=545996907]
 script = ExtResource("1")
-nom_lieu = "couloir"
-titre = "Le couloir"
-couleur_fond = Color(0.039215688, 0.039215688, 0.047058824, 1)
-couleur_hud = Color(1, 1, 1, 1)
-taille_ecran = Vector2(320, 1190)
+dialogue_arrivee = "zana_rencontre"
+afficher_sol_auto = false
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1116549189]
 position = Vector2(160, 1090)
@@ -74,4 +71,4 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SonFond" parent="." instance=ExtResource("son_fond")]
+[node name="SonFond" parent="." unique_id=364237769 instance=ExtResource("son_fond")]
