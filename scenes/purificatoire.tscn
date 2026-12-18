@@ -158,6 +158,9 @@ volume_db = -12.085
 autoplay = true
 
 [node name="AssetsPurification" type="Node2D" parent="." unique_id=1718455298]
+modulate = Color(1.4954206, 1.4954206, 1.4954206, 1)
+light_mask = 403
+visibility_layer = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="AssetsPurification" unique_id=234263037]
 position = Vector2(477, 396)
