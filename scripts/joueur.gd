@@ -5,13 +5,53 @@ extends CharacterBody2D
 
 @export var vitesse := 240.0
 @export var couleur := Color("76B729") # plus utilise, garde pour les scenes existantes
-
+@export var nb_avelo := 5
+@export var ambiance_sombre := true
+@export var couleur_ambiance := Color(0.58, 0.58, 0.58, 1.0)
+@export var halo_zana := 0.6
+@export var taille_halo := 3.0
 # Direction du regard : "front"/"back" et "left"/"right"
 var _sens := "front"
 var _cote := "right"
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 
+func _creer_halo() -> void:
+	if halo_zana <= 0.0 or not ambiance_sombre:
+		return
+	var halo := PointLight2D.new()
+	halo.name = "Halo"
+	halo.texture = LumierePixel.creer(64, 4)
+	halo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	halo.color = Color.WHITE
+	halo.energy = halo_zana
+	halo.texture_scale = taille_halo
+	halo.scale = Vector2(1.0, 0.5)   # halo a plat, comme sur le sol
+	halo.position = Vector2(0, 0)        # centré sur les pieds
+	halo.range_item_cull_mask = 1        # éclaire le sol et le mur, pas Zana
+	add_child(halo)
+
+
+func _creer_ambiance() -> void:
+	if ambiance_sombre and not get_parent().has_node("Ambiance"):
+		var modulation := CanvasModulate.new()
+		modulation.name = "Ambiance"
+		modulation.color = couleur_ambiance
+		get_parent().add_child(modulation)
+
+
+func _creer_avelo() -> void:
+	var precedent: Node2D = self
+	for i in nb_avelo:
+		var avelo := Avelo.new()
+		avelo.joueur = self
+		avelo.indice = i
+		avelo.total = nb_avelo
+		avelo.premier = (i == 0)
+		avelo.precedent = precedent
+		avelo.position = global_position + Vector2(0, -70)
+		get_parent().add_child(avelo)
+		precedent = avelo
 
 func _ready() -> void:
 	add_to_group("joueur")
@@ -19,6 +59,11 @@ func _ready() -> void:
 	var zone: Area2D = $ZoneInteraction
 	zone.area_entered.connect(_on_zone_area_entered)
 	zone.area_exited.connect(_on_zone_area_exited)
+	_creer_halo()
+	_creer_ambiance.call_deferred()
+	_creer_avelo.call_deferred()
+	sprite.light_mask = 2   # Zana ne reçoit pas la lumière de son propre halo
+	
 
 
 func _physics_process(_delta: float) -> void:
@@ -45,6 +90,9 @@ func _mettre_a_jour_direction(saisie: Vector2) -> void:
 		_cote = "right" if saisie.x > 0.0 else "left"
 	if absf(saisie.y) > 0.1:
 		_sens = "back" if saisie.y < 0.0 else "front"
+		
+func direction_regard() -> Vector2:
+	return Vector2(1.0 if _cote == "right" else -1.0, 0.5 if _sens == "front" else -0.5).normalized()
 
 
 func _mettre_a_jour_animation(bouge: bool) -> void:

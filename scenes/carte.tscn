@@ -32,7 +32,7 @@ taille = Vector2(100, 10)
 
 [node name="boss" parent="." unique_id=1448576191 instance=ExtResource("3")]
 position = Vector2(480, 0)
-destination = "res://minijeux/boss/scenes/boss.tscn"
+destination = "res://scenes/boss.tscn"
 libelle = "Boss"
 minijeu_nom = "boss"
 taille = Vector2(250, 10)
