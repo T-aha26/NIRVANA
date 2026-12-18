@@ -35,6 +35,10 @@ window/stretch/mode="canvas_items"
 
 enabled=PackedStringArray()
 
+[gui]
+
+theme/custom_font="uid://c1ntlcdj0gcya"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
