@@ -1,13 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://brnb2emmwc2xk"]
 
-[ext_resource type="Script" path="res://minijeux/course/scripts/projectile.gd" id="1"]
+[ext_resource type="Script" uid="uid://bjwwjbw0c4oyp" path="res://minijeux/course/scripts/projectile.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cca8uxa1vut68" path="res://assets/Couloir/main.png" id="2_tsw0w"]
 
-[node name="Projectile" type="Area2D"]
+[node name="Projectile" type="Area2D" unique_id=883161838]
 script = ExtResource("1")
 
-[node name="Forme" type="CollisionShape2D" parent="."]
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=525127381]
 
-[node name="Fin" type="Marker2D" parent="."]
+[node name="Fin" type="Marker2D" parent="." unique_id=451393805]
 position = Vector2(0, 300)
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=12581392]
+position = Vector2(35, 7.000001)
+rotation = -0.43770325
+scale = Vector2(0.20914528, 0.2091453)
+texture = ExtResource("2_tsw0w")

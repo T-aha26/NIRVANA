@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d0riasy6p6ig6"]
 
+[ext_resource type="Texture2D" uid="uid://b75fh5p0gl2gg" path="res://assets/purification/sol/sol.png" id="3_i5jqo"]
 [ext_resource type="AudioStream" uid="uid://dilhlu038yyyv" path="res://sons/universfield-level-up-08-402152.mp3" id="8_xesu2"]
 [ext_resource type="AudioStream" uid="uid://bwc6cl22ljlmq" path="res://sons/freesound_gamestudio-magical-reveal-start-388923.mp3" id="9_dgs8o"]
 [ext_resource type="AudioStream" uid="uid://crhvfmxnk0u2l" path="res://sons/freesound_community-concrete-footsteps-1-6265.mp3" id="10_dgs8o"]
@@ -11,10 +12,10 @@
 [ext_resource type="PackedScene" path="res://minijeux/course/scenes/arrivee.tscn" id="arrivee"]
 [ext_resource type="Script" uid="uid://holx6yqbhg1o" path="res://minijeux/course/scripts/course.gd" id="course"]
 [ext_resource type="PackedScene" path="res://minijeux/course/scenes/declencheur.tscn" id="declencheur"]
-[ext_resource type="PackedScene" path="res://minijeux/course/scenes/joueur_course.tscn" id="joueur_course"]
-[ext_resource type="PackedScene" path="res://minijeux/course/scenes/obstacle.tscn" id="obstacle"]
-[ext_resource type="PackedScene" path="res://minijeux/course/scenes/projectile.tscn" id="projectile"]
-[ext_resource type="PackedScene" path="res://minijeux/course/scenes/sol.tscn" id="sol"]
+[ext_resource type="PackedScene" uid="uid://dyvdncoh7mxxj" path="res://minijeux/course/scenes/joueur_course.tscn" id="joueur_course"]
+[ext_resource type="PackedScene" uid="uid://djlys3g7gthch" path="res://minijeux/course/scenes/obstacle.tscn" id="obstacle"]
+[ext_resource type="PackedScene" uid="uid://brnb2emmwc2xk" path="res://minijeux/course/scenes/projectile.tscn" id="projectile"]
+[ext_resource type="PackedScene" uid="uid://8661hgww76sl" path="res://minijeux/course/scenes/sol.tscn" id="sol"]
 
 [node name="Course" type="Node2D" unique_id=825381781]
 y_sort_enabled = true
@@ -26,14 +27,17 @@ z_index = -2
 y_sort_enabled = true
 
 [node name="Sol1" parent="Sols" unique_id=2119311359 instance=ExtResource("sol")]
+modulate = Color(0.45247537, 0.45247537, 0.45247537, 1)
 position = Vector2(337.5, 1746)
 taille = Vector2(675, 3492)
+tuile = ExtResource("3_i5jqo")
 
 [node name="Arrivee" parent="." unique_id=656834717 instance=ExtResource("arrivee")]
 position = Vector2(337.5, 0)
 taille = Vector2(100, 10)
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1484352004]
+modulate = Color(0.4725, 0.4725, 0.4725, 1)
 y_sort_enabled = true
 
 [node name="Obstacle1" parent="Obstacles" unique_id=1679314044 instance=ExtResource("obstacle")]
@@ -134,75 +138,114 @@ y_sort_enabled = true
 [node name="P1a" parent="Projectiles" unique_id=1135179313 instance=ExtResource("projectile")]
 position = Vector2(75.2, 2719)
 
-[node name="Fin" parent="Projectiles/P1a" index="1"]
+[node name="Fin" parent="Projectiles/P1a" index="1" unique_id=451393805]
 position = Vector2(457, 0)
+
+[node name="Sprite" parent="Projectiles/P1a" index="2" unique_id=12581392]
+rotation = -0.6494478
 
 [node name="P1b" parent="Projectiles" unique_id=451106194 instance=ExtResource("projectile")]
 position = Vector2(75.2, 2836.9)
 
-[node name="Fin" parent="Projectiles/P1b" index="1"]
+[node name="Fin" parent="Projectiles/P1b" index="1" unique_id=451393805]
 position = Vector2(457, 0)
+
+[node name="Sprite" parent="Projectiles/P1b" index="2" unique_id=12581392]
+rotation = -0.4291788
 
 [node name="P2" parent="Projectiles" unique_id=1552980994 instance=ExtResource("projectile")]
 position = Vector2(605.9, 2934.5)
 taille = Vector2(100, 150)
 
-[node name="Fin" parent="Projectiles/P2" index="1"]
+[node name="Fin" parent="Projectiles/P2" index="1" unique_id=451393805]
 position = Vector2(0, -1113.7)
+
+[node name="Sprite" parent="Projectiles/P2" index="2" unique_id=12581392]
+rotation = -2.1491084
 
 [node name="P3" parent="Projectiles" unique_id=1419775326 instance=ExtResource("projectile")]
 position = Vector2(337.5, 1820.3)
+rotation = 0.03724557
 taille = Vector2(100, 150)
 
-[node name="Fin" parent="Projectiles/P3" index="1"]
+[node name="Fin" parent="Projectiles/P3" index="1" unique_id=451393805]
 position = Vector2(0, 612.2)
+
+[node name="Sprite" parent="Projectiles/P3" index="2" unique_id=12581392]
+position = Vector2(2.4931793, 26.625526)
+rotation = 1.4243296
 
 [node name="P4" parent="Projectiles" unique_id=438211087 instance=ExtResource("projectile")]
 position = Vector2(599.1, 1450.3)
 
-[node name="Fin" parent="Projectiles/P4" index="1"]
+[node name="Fin" parent="Projectiles/P4" index="1" unique_id=451393805]
 position = Vector2(-440.1, 0)
+
+[node name="Sprite" parent="Projectiles/P4" index="2" unique_id=12581392]
+rotation = 2.6650612
 
 [node name="P5" parent="Projectiles" unique_id=1177037289 instance=ExtResource("projectile")]
 position = Vector2(67.8, 1671.2)
 taille = Vector2(100, 150)
 
-[node name="Fin" parent="Projectiles/P5" index="1"]
+[node name="Fin" parent="Projectiles/P5" index="1" unique_id=451393805]
 position = Vector2(0, -598.6)
+
+[node name="Sprite" parent="Projectiles/P5" index="2" unique_id=12581392]
+rotation = -2.1169767
 
 [node name="P6" parent="Projectiles" unique_id=1831276924 instance=ExtResource("projectile")]
 position = Vector2(84.7, 1134.5)
 
-[node name="Fin" parent="Projectiles/P6" index="1"]
+[node name="Fin" parent="Projectiles/P6" index="1" unique_id=451393805]
 position = Vector2(431.3, 0)
+
+[node name="Sprite" parent="Projectiles/P6" index="2" unique_id=12581392]
+rotation = -0.6667925
 
 [node name="P7a" parent="Projectiles" unique_id=1559329612 instance=ExtResource("projectile")]
 position = Vector2(252.8, 361.9)
 taille = Vector2(100, 150)
 
-[node name="Fin" parent="Projectiles/P7a" index="1"]
+[node name="Fin" parent="Projectiles/P7a" index="1" unique_id=451393805]
 position = Vector2(0, 449.1)
+
+[node name="Sprite" parent="Projectiles/P7a" index="2" unique_id=12581392]
+position = Vector2(2.2000122, 15.100006)
+rotation = 1.1032236
 
 [node name="P7b" parent="Projectiles" unique_id=1004969136 instance=ExtResource("projectile")]
 position = Vector2(421.5, 361.9)
 taille = Vector2(100, 150)
 
-[node name="Fin" parent="Projectiles/P7b" index="1"]
+[node name="Fin" parent="Projectiles/P7b" index="1" unique_id=451393805]
 position = Vector2(0, 449.1)
+
+[node name="Sprite" parent="Projectiles/P7b" index="2" unique_id=12581392]
+position = Vector2(3.5, 21.100008)
+rotation = 1.1071141
 
 [node name="P8a" parent="Projectiles" unique_id=603647923 instance=ExtResource("projectile")]
 position = Vector2(84, 361.9)
 taille = Vector2(100, 150)
 
-[node name="Fin" parent="Projectiles/P8a" index="1"]
+[node name="Fin" parent="Projectiles/P8a" index="1" unique_id=451393805]
 position = Vector2(0, 366.9)
+
+[node name="Sprite" parent="Projectiles/P8a" index="2" unique_id=12581392]
+position = Vector2(4.999996, 16.100008)
+rotation = 1.0640812
 
 [node name="P8b" parent="Projectiles" unique_id=586701623 instance=ExtResource("projectile")]
 position = Vector2(589.6, 361.9)
 taille = Vector2(100, 150)
 
-[node name="Fin" parent="Projectiles/P8b" index="1"]
+[node name="Fin" parent="Projectiles/P8b" index="1" unique_id=451393805]
 position = Vector2(0, 366.9)
+
+[node name="Sprite" parent="Projectiles/P8b" index="2" unique_id=12581392]
+position = Vector2(5.4000244, 17.100006)
+rotation = 1.0745027
 
 [node name="Declencheurs" type="Node2D" parent="." unique_id=1975315351]
 y_sort_enabled = true

@@ -1,10 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://djlys3g7gthch"]
 
-[ext_resource type="Script" path="res://minijeux/course/scripts/obstacle.gd" id="1"]
+[ext_resource type="Script" uid="uid://co8vuj3wgp7eb" path="res://minijeux/course/scripts/obstacle.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://1rffcl1d3k55" path="res://assets/Couloir/borne_gauche.png" id="2_dkhkn"]
 
-[node name="Obstacle" type="StaticBody2D"]
+[node name="Obstacle" type="StaticBody2D" unique_id=1869747470]
 script = ExtResource("1")
 
-[node name="Forme" type="CollisionShape2D" parent="."]
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=1454360124]
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=529933620]
+position = Vector2(-1.5000026, -11.250001)
+rotation = 2.0358615
+scale = Vector2(1.1377909, 1.0666927)
+texture = ExtResource("2_dkhkn")

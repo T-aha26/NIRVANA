@@ -15,6 +15,8 @@ var tween_degats: Tween
 var couleur_originale: Color
 var tween_secousse: Tween
 var offset_camera: Vector2
+var _sens := "back"
+var _cote := "right"
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
@@ -48,6 +50,7 @@ func _physics_process(delta: float) -> void:
 	)
 
 	move_and_slide()
+	_animer(saisie)
 
 	if velocity.length() > 10.0:
 		if not $"../SonPas".playing: $"../SonPas".play()
@@ -75,6 +78,8 @@ func toucher() -> void:
 
 
 func _draw() -> void:
+	if $Sprite is AnimatedSprite2D:
+		return
 	if $Sprite.texture != null:
 		return
 	draw_rect(Rect2(-9, -30, 18, 30), Color("76B729"))
@@ -102,3 +107,15 @@ func effet_secousse() -> void:
 	tween_secousse.tween_property($Camera, "offset", offset_camera + Vector2(-5, 3), 0.04)
 	tween_secousse.tween_property($Camera, "offset", offset_camera + Vector2(3, -2), 0.04)
 	tween_secousse.tween_property($Camera, "offset", offset_camera, 0.08)
+	
+func _animer(saisie: Vector2) -> void:
+	var sprite := $Sprite as AnimatedSprite2D
+	if sprite == null:
+		return
+	if absf(saisie.x) > 0.1:
+		_cote = "right" if saisie.x > 0.0 else "left"
+	if absf(saisie.y) > 0.1:
+		_sens = "back" if saisie.y < 0.0 else "front"
+	var nom := ("walk_" if velocity.length() > 10.0 else "idle_") + _sens + "_" + _cote
+	if sprite.animation != nom:
+		sprite.play(nom)
