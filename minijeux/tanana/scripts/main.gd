@@ -49,6 +49,7 @@ func fin_partie():
 	if _termine:
 		return
 	$Musique.stop()
+	$SonFond.stop()
 	retour_fin()
 	for noeud in [$Elements, $Regles, $Chrono]:
 		noeud.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)

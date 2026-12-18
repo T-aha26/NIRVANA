@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c25lgbjfkeajk"
+path="res://.godot/imported/02. Forbidden Arts.mp3-87ebc607e87952b78ae0a04597f96787.mp3str"
+
+[deps]
+
+source_file="res://sons/02. Forbidden Arts.mp3"
+dest_files=["res://.godot/imported/02. Forbidden Arts.mp3-87ebc607e87952b78ae0a04597f96787.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

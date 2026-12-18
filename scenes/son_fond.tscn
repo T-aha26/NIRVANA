@@ -1,4 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://brlpopbiuyw53"]
 
-[node name="SonFond" type="AudioStreamPlayer"]
+[ext_resource type="AudioStream" uid="uid://bx8lpegjtq5s0" path="res://sons/05 Water Palace.mp3" id="1_svx2x"]
+
+[node name="SonFond" type="AudioStreamPlayer" unique_id=1171930720]
+stream = ExtResource("1_svx2x")
+volume_db = 2.716
 autoplay = true
