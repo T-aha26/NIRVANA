@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://so1duwfi6pu6" path="res://assets/purification/murs/mur_gauche.png" id="11_j0yit"]
 [ext_resource type="Texture2D" uid="uid://b0ffnc73l7jno" path="res://assets/purification/murs/mur_droite.png" id="12_mjvpa"]
 [ext_resource type="Texture2D" uid="uid://dpenftvu3e777" path="res://assets/purification/deco/banneer.png" id="13_j4rc6"]
-[ext_resource type="PackedScene" uid="uid://brlpopbiuyw53" path="res://scenes/son_fond.tscn" id="son_fond"]
+[ext_resource type="PackedScene" path="res://scenes/son_fond.tscn" id="son_fond"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gxdxr"]
 shader = ExtResource("6_8t8tj")
@@ -63,7 +63,7 @@ minijeu_nom = "boss"
 
 [node name="course" parent="." unique_id=369120417 instance=ExtResource("3")]
 position = Vector2(0, 850)
-destination = "uid://ddsv26iij5i0r"
+destination = "uid://ddg8s06hgmfhw"
 libelle = "Course"
 taille = Vector2(10, 150)
 minijeu_nom = "course"
@@ -71,10 +71,9 @@ ferme_apres_essai = true
 
 [node name="course2" parent="." unique_id=892755133 instance=ExtResource("3")]
 position = Vector2(0, 243)
-destination = "uid://ddsv26iij5i0r"
+destination = "uid://ddg8s06hgmfhw"
 point_arrivee = "Return"
 libelle = "Course"
-drapeau_requis = "minijeu_course_reussi"
 taille = Vector2(10, 150)
 minijeu_nom = "course"
 
